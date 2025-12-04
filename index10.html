@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>إنشاء بطاقة إلكترونية - فاست كوينز</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:"Cairo", sans-serif;
+      background:#eef1f5;
+      color:#222;
+    }
+
+    .app{
+      max-width:520px;
+      margin:0 auto;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* الشريط العلوي */
+    .top-bar{
+      background:#075e54;
+      color:#fff;
+      padding:12px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 2px 6px rgba(0,0,0,0.15);
+    }
+    .back-btn{
+      width:36px;height:36px;
+      border:none;border-radius:50%;
+      background:rgba(255,255,255,0.2);
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;
+    }
+    .back-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;}
+    .title{
+      font-size:1.05rem;
+      font-weight:700;
+    }
+
+    main{padding:16px;}
+
+    /* سلايدر البطاقات (صورتين فقط) */
+    .slider-wrapper{
+      border-radius:18px;
+      overflow:hidden;
+      margin-bottom:10px;
+      background:#dfe3ea;
+    }
+    .slider-track{
+      display:flex;
+      overflow-x:auto;
+      scroll-snap-type:x mandatory;
+      scroll-behavior:smooth;
+      -webkit-overflow-scrolling:touch;
+    }
+    .slider-track::-webkit-scrollbar{
+      display:none;
+    }
+    .card-slide{
+      min-width:100%;
+      scroll-snap-align:center;
+      position:relative;
+    }
+    .card-slide img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+      display:block;
+    }
+    .card-slide::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      border:2px solid transparent;
+      border-radius:18px;
+      pointer-events:none;
+      transition:.2s;
+    }
+    .card-slide.active::after{
+      border-color:#00844f;
+      box-shadow:0 0 0 2px rgba(0,132,79,0.25);
+    }
+
+    .slider-dots{
+      display:flex;
+      justify-content:center;
+      gap:6px;
+      margin-top:6px;
+      margin-bottom:10px;
+    }
+    .slider-dots .dot{
+      width:7px;height:7px;
+      border-radius:50%;
+      background:#c4c7d3;
+      transition:.2s;
+    }
+    .slider-dots .dot.active{
+      background:#00844f;
+      transform:scale(1.15);
+    }
+
+    .hint-top{
+      font-size:0.78rem;
+      color:#555;
+      margin-bottom:8px;
+    }
+
+    /* فورم البيانات */
+    .form-card{
+      background:#fff;
+      border-radius:18px;
+      padding:16px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.05);
+      border:1px solid #e3e5ee;
+    }
+
+    .field{margin-bottom:14px;}
+    label{
+      display:block;
+      font-size:0.85rem;
+      margin-bottom:4px;
+      font-weight:600;
+    }
+    input, select, textarea{
+      width:100%;
+      border:1px solid #cfd5df;
+      border-radius:12px;
+      padding:10px;
+      font-size:0.9rem;
+      font-family:"Cairo";
+      background:#fafbff;
+      transition:.15s;
+    }
+    input:focus,textarea:focus,select:focus{
+      border-color:#00844f;
+      box-shadow:0 0 0 2px rgba(0,132,79,0.1);
+      outline:none;
+    }
+    textarea{resize:none;min-height:70px;}
+
+    /* العمولة */
+    .fee-box{
+      margin-top:10px;
+      background:#fff7e6;
+      border:1px solid #ffd79c;
+      padding:10px 12px;
+      border-radius:14px;
+      color:#a06300;
+      font-size:0.85rem;
+      font-weight:600;
+      line-height:1.7;
+    }
+
+    /* الزر */
+    .submit-btn{
+      width:100%;
+      background:#00844f;
+      border:none;
+      font-size:1rem;
+      margin-top:16px;
+      padding:12px 0;
+      border-radius:999px;
+      color:#fff;
+      font-weight:700;
+      box-shadow:0 4px 12px rgba(0,132,79,0.3);
+      cursor:pointer;
+      transition:.2s;
+    }
+    .submit-btn:hover{background:#046d42;}
+
+    /* Toast */
+    .toast{
+      position:fixed;
+      bottom:14px;left:0;right:0;
+      margin:auto;
+      max-width:320px;
+      background:#333;
+      color:#fff;
+      padding:10px 14px;
+      border-radius:999px;
+      text-align:center;
+      opacity:0;
+      transform:translateY(10px);
+      transition:.25s;
+      z-index:50;
+      font-size:0.8rem;
+    }
+    .toast.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="top-bar">
+    <button class="back-btn" onclick="window.history.back()">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="title">إنشاء بطاقة إلكترونية</div>
+    <div></div>
+  </header>
+
+  <main>
+
+    <div class="hint-top">
+      اسحب يمين / يسار لاختيار شكل البطاقة (الموقع يدعم بطاقتين فقط، غيّر روابط الصور في الكود).
+    </div>
+
+    <!-- سلايدر فيه صورتين فقط -->
+    <div class="slider-wrapper">
+      <div class="slider-track" id="sliderTrack">
+        <!-- البطاقة 1 -->
+        <div class="card-slide active" data-card="1">
+          <!-- عدّل هذا الرابط إلى رابط صورة البطاقة الأولى من موقعك -->
+          <img src="البطاقة1.png" alt="بطاقة 1">
+        </div>
+        <!-- البطاقة 2 -->
+        <div class="card-slide" data-card="2">
+          <!-- عدّل هذا الرابط إلى رابط صورة البطاقة الثانية من موقعك (بطاقتك الخاصة) -->
+          <img src="البطاقة.png" alt="بطاقة 2">
+        </div>
+      </div>
+    </div>
+
+    <!-- نقاط تحت السلايدر -->
+    <div class="slider-dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+    </div>
+
+    <!-- نخزن أي بطاقة مختارة (١ أو ٢) للربط مع القاعدة -->
+    <input type="hidden" id="cardTemplate" value="1">
+
+    <div class="form-card">
+      <form id="cardForm">
+
+        <div class="field">
+          <label>اسم العميل</label>
+          <input type="text" id="name" placeholder="أدخل اسم العميل">
+        </div>
+
+        <div class="field">
+          <label>رقم الهاتف</label>
+          <input type="tel" id="phone" placeholder="+967XXXXXXXXX">
+        </div>
+
+        <!-- نوع البطاقة: فقط خيارين بدل هلك كلها -->
+        <div class="field">
+          <label>نوع البطاقة</label>
+          <select id="type">
+            <option value="">اختر نوع البطاقة</option>
+            <option value="basic">بطاقة أساسية</option>
+            <option value="vip">بطاقة مميّزة</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>الرصيد / القيمة</label>
+          <input type="number" id="balance" placeholder="مثال: 50 أو 100">
+        </div>
+
+        <div class="field">
+          <label>ملاحظات إضافية</label>
+          <textarea id="note" placeholder="اكتب التفاصيل الإضافية..."></textarea>
+        </div>
+
+        <div class="fee-box">
+          🔔 <strong>تنبيه مهم:</strong><br>
+          عمولة إنشاء البطاقة الإلكترونية هي<br>
+          <strong>11 دولار ثابتة</strong><br>
+          وتُضاف فوق قيمة الرصيد المطلوب.
+        </div>
+
+        <button class="submit-btn" type="submit">إنشاء البطاقة الآن</button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="toast">تم حفظ بيانات البطاقة (سيتم ربطها بالقاعدة لاحقاً) ✅</div>
+
+<script>
+  const sliderTrack = document.getElementById('sliderTrack');
+  const slides = document.querySelectorAll('.card-slide');
+  const dots = document.querySelectorAll('.slider-dots .dot');
+  const cardTemplateInput = document.getElementById('cardTemplate');
+  const form = document.getElementById('cardForm');
+  const toast = document.getElementById('toast');
+
+  // تحديث الحالة (أي سلايد مفعّل) حسب موقع السحب
+  function updateActiveByScroll(){
+    const index = Math.round(sliderTrack.scrollLeft / sliderTrack.clientWidth);
+    slides.forEach((s,i)=>s.classList.toggle('active', i===index));
+    dots.forEach((d,i)=>d.classList.toggle('active', i===index));
+    cardTemplateInput.value = index+1; // 1 أو 2
+  }
+
+  sliderTrack.addEventListener('scroll', ()=>{
+    // تأخير بسيط عشان السحب
+    clearTimeout(sliderTrack._t);
+    sliderTrack._t = setTimeout(updateActiveByScroll, 80);
+  });
+
+  // بالضغط على السلايد نتحرك له
+  slides.forEach((slide, idx)=>{
+    slide.addEventListener('click', ()=>{
+      sliderTrack.scrollTo({
+        left: idx * sliderTrack.clientWidth,
+        behavior: 'smooth'
+      });
+      // نحدّث اليدوي برضه
+      slides.forEach((s,i)=>s.classList.toggle('active', i===idx));
+      dots.forEach((d,i)=>d.classList.toggle('active', i===idx));
+      cardTemplateInput.value = idx+1;
+    });
+  });
+
+  // إرسال الفورم (لاحقاً تربطه بالقاعدة)
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    // هنا تضيف كود الإرسال لـ Firebase أو أي قاعدة بيانات
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'), 2500);
+  });
+</script>
+
+</body>
+</html>

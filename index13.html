@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تواصل - فاست كوينز</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:"Cairo", sans-serif;
+      background:#f2f3f7;
+      color:#222;
+    }
+    .app{
+      max-width:520px;
+      margin:0 auto;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      background:#f2f3f7;
+    }
+
+    /* الشريط العلوي */
+    .top-bar{
+      background:#075e54;
+      color:#fff;
+      padding:8px 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 2px 6px rgba(0,0,0,0.18);
+    }
+    .top-left{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .back-btn{
+      width:32px;
+      height:32px;
+      border-radius:50%;
+      border:none;
+      background:rgba(255,255,255,0.15);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+    .back-btn svg{
+      width:18px;
+      height:18px;
+      fill:none;
+      stroke:#fff;
+      stroke-width:1.8;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    .top-title{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .top-title .name{
+      font-weight:600;
+      font-size:0.96rem;
+    }
+    .top-title .sub{
+      font-size:0.76rem;
+      opacity:0.9;
+    }
+    .top-right{
+      font-size:0.78rem;
+      opacity:0.9;
+    }
+
+    main{
+      padding:12px 12px 18px;
+      flex:1;
+    }
+
+    .page-head-title{
+      font-size:1rem;
+      font-weight:600;
+      margin-bottom:2px;
+    }
+    .page-head-sub{
+      font-size:0.8rem;
+      color:#555;
+      margin-bottom:10px;
+      line-height:1.7;
+    }
+
+    .brand-card{
+      background:#ffffff;
+      border-radius:16px;
+      padding:10px 10px 12px;
+      border:1px solid #e0e3ec;
+      box-shadow:0 2px 8px rgba(0,0,0,0.03);
+      margin-bottom:12px;
+    }
+    .brand-title{
+      font-size:0.95rem;
+      font-weight:700;
+      color:#075e54;
+      margin-bottom:4px;
+    }
+    .brand-sub{
+      font-size:0.8rem;
+      color:#555;
+      line-height:1.7;
+    }
+
+    .section-title{
+      font-size:0.85rem;
+      font-weight:600;
+      margin:10px 0 6px;
+      color:#333;
+    }
+
+    .link-list{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .link-card{
+      background:#ffffff;
+      border-radius:14px;
+      padding:9px 10px;
+      border:1px solid #e0e3ec;
+      display:flex;
+      align-items:flex-start;
+      gap:8px;
+      cursor:pointer;
+      box-shadow:0 2px 6px rgba(0,0,0,0.02);
+      transition:transform .1s ease-out, box-shadow .1s ease-out, border-color .1s;
+    }
+    .link-card:hover{
+      transform:translateY(-1px);
+      box-shadow:0 3px 10px rgba(0,0,0,0.06);
+      border-color:#cfd6f0;
+    }
+
+    .link-icon{
+      width:34px;
+      height:34px;
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+      background:#e7f6f0;
+    }
+    .link-icon svg{
+      width:20px;
+      height:20px;
+      stroke:#075e54;
+      fill:none;
+      stroke-width:1.8;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+
+    .link-texts{
+      flex:1;
+      min-width:0;
+    }
+    .link-title{
+      font-size:0.85rem;
+      font-weight:600;
+      margin-bottom:2px;
+    }
+    .link-desc{
+      font-size:0.78rem;
+      color:#666;
+      margin-bottom:3px;
+    }
+    .link-url{
+      font-size:0.72rem;
+      color:#00844f;
+      word-wrap:break-word;
+      direction:ltr;
+      text-align:left;
+    }
+
+    .whatsapp-note{
+      font-size:0.8rem;
+      color:#333;
+      margin-top:10px;
+      background:#eefaf4;
+      border-radius:10px;
+      padding:7px 9px;
+      border:1px solid #cfeede;
+      line-height:1.7;
+    }
+    .whatsapp-note strong{
+      color:#00844f;
+    }
+
+    .footer-note{
+      font-size:0.78rem;
+      color:#777;
+      text-align:center;
+      margin-top:12px;
+      line-height:1.7;
+    }
+
+    .toast{
+      position:fixed;
+      bottom:14px;
+      right:0;
+      left:0;
+      margin:auto;
+      max-width:320px;
+      background:#323232;
+      color:#fff;
+      font-size:0.78rem;
+      padding:7px 10px;
+      border-radius:999px;
+      text-align:center;
+      opacity:0;
+      transform:translateY(8px);
+      transition:.18s ease-out;
+      pointer-events:none;
+      z-index:50;
+    }
+    .toast.show{
+      opacity:1;
+      transform:translateY(0);
+      pointer-events:auto;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- الشريط العلوي -->
+  <header class="top-bar">
+    <div class="top-left">
+      <button class="back-btn" onclick="window.history.back()">
+        <svg viewBox="0 0 24 24">
+          <path d="M15 5l-7 7 7 7"></path>
+        </svg>
+      </button>
+      <div class="top-title">
+        <span class="name">تواصل مع فاست كوينز</span>
+        <span class="sub">دقّة، سرعة، وأمان في كل عملية</span>
+      </div>
+    </div>
+    <div class="top-right">
+      فاست كوينز
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head-title">روابط التواصل الرسمية</div>
+    <div class="page-head-sub">
+      هنا كل قنوات فاســــــت كوينز الرسمية للتواصل والمتابعة، 
+      اختر الطريقة الأنسب لك واضغط على البطاقة لفتح الرابط مباشرة.
+    </div>
+
+    <div class="brand-card">
+      <div class="brand-title">💠 فاست كوينز | Fast Coins</div>
+      <div class="brand-sub">
+        خدمات الدفع الإلكتروني بكل دقّة وأمان 🔒⚡<br>
+        تابعنا على منصّاتنا الرسمية وتواصل معنا في أي وقت.
+      </div>
+    </div>
+
+    <!-- واتساب مباشر -->
+    <div class="section-title">📲 واتساب مباشر</div>
+    <div class="link-list">
+      <div class="link-card" data-url="https://wa.me/967781400883">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3a9 9 0 0 0-9 9 8.9 8.9 0 0 0 1.3 4.6L3 21l4.6-1.3A9 9 0 1 0 12 3z"></path>
+            <path d="M9.5 9.5c.3-.3.5-.3.8 0l.8.8c.2.2.2.4.1.6l-.3.7a.4.4 0 0 0 .1.4l1.4 1.4a.4.4 0 0 0 .4.1l.7-.3c.2-.1.4-.1.6.1l.8.8"></path>
+          </svg>
+        </div>
+        <div class="link-texts">
+          <div class="link-title">واتساب رئيسي</div>
+          <div class="link-desc">تواصل مباشر مع فاست كوينز عبر الواتساب.</div>
+          <div class="link-url">https://wa.me/967781400883</div>
+        </div>
+      </div>
+
+      <div class="link-card" data-url="https://wa.me/967715400883">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3a9 9 0 0 0-9 9 8.9 8.9 0 0 0 1.3 4.6L3 21l4.6-1.3A9 9 0 1 0 12 3z"></path>
+            <path d="M9.5 9.5c.3-.3.5-.3.8 0l.8.8c.2.2.2.4.1.6l-.3.7a.4.4 0 0 0 .1.4l1.4 1.4a.4.4 0 0 0 .4.1l.7-.3c.2-.1.4-.1.6.1l.8.8"></path>
+          </svg>
+        </div>
+        <div class="link-texts">
+          <div class="link-title">واتساب بديل</div>
+          <div class="link-desc">رقم إضافي للطوارئ والمتابعة.</div>
+          <div class="link-url">https://wa.me/967715400883</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="whatsapp-note">
+      للاتصال أو المراسلة المباشرة:<br>
+      <strong>+967781400883</strong> • <strong>+967715400883</strong>
+    </div>
+
+    <!-- قناة واتساب -->
+    <div class="section-title">📡 قناة واتساب الرسمية</div>
+    <div class="link-list">
+      <div class="link-card" data-url="https://whatsapp.com/channel/0029Vb7LmLc5fM5gU7CNuk2M">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8"></circle>
+            <path d="M9 10l3 2-3 2"></path>
+            <path d="M12 8.5v7"></path>
+          </svg>
+        </div>
+        <div class="link-texts">
+          <div class="link-title">قناة واتساب الرسمية</div>
+          <div class="link-desc">آخر التحديثات والعروض والإشعارات من فاست كوينز.</div>
+          <div class="link-url">https://whatsapp.com/channel/0029Vb7LmLc5fM5gU7CNuk2M</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- إنستجرام -->
+    <div class="section-title">📸 إنستجرام</div>
+    <div class="link-list">
+      <div class="link-card" data-url="https://www.instagram.com/fast72402?igsh=cmZuc2luOTI2eGYz">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="5" y="5" width="14" height="14" rx="4"></rect>
+            <circle cx="12" cy="12" r="3.3"></circle>
+            <circle cx="16" cy="8" r="0.8"></circle>
+          </svg>
+        </div>
+        <div class="link-texts">
+          <div class="link-title">حساب إنستجرام</div>
+          <div class="link-desc">عروض، تنبيهات، ومحتوى تعريفي عن فاست كوينز.</div>
+          <div class="link-url">https://www.instagram.com/fast72402?igsh=cmZuc2luOTI2eGYz</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- تيليجرام -->
+    <div class="section-title">📢 تيليجرام</div>
+    <div class="link-list">
+      <div class="link-card" data-url="https://t.me/FastQueensb">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 12l16-8-4 16-4-5-4 3z"></path>
+          </svg>
+        </div>
+        <div class="link-texts">
+          <div class="link-title">قناة تيليجرام</div>
+          <div class="link-desc">متابعة الأخبار والتنبيهات عبر تيليجرام.</div>
+          <div class="link-url">https://t.me/FastQueensb</div>
+        </div>
+      </div>
+
+      <div class="link-card" data-url="https://t.me/+967781400883">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 12l16-8-4 16-4-5-4 3z"></path>
+          </svg>
+        </div>
+        <div class="link-texts">
+          <div class="link-title">تليجرام مباشر</div>
+          <div class="link-desc">تواصل مباشر عبر تيليجرام.</div>
+          <div class="link-url">https://t.me/+967781400883</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- تويتر / X -->
+    <div class="section-title">🐦 تويتر (X)</div>
+    <div class="link-list">
+      <div class="link-card" data-url="https://x.com/abw_rysh25704?t=ZErElST5mraf5RAcwvXuyg&s=09">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M7 4l10 16M7 20L17 4"></path>
+          </svg>
+        </div>
+        <div class="link-texts">
+          <div class="link-title">حساب تويتر (X)</div>
+          <div class="link-desc">متابعة التغريدات والتحديثات السريعة.</div>
+          <div class="link-url">https://x.com/abw_rysh25704?t=ZErElST5mraf5RAcwvXuyg&s=09</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      ⚡ فاست كوينز — دقّة، سرعة، وأمان في كل عملية 🌍
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const toast = document.getElementById('toast');
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'), 2000);
+  }
+
+  // فتح الروابط عند الضغط على الكروت
+  document.querySelectorAll('.link-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const url = card.getAttribute('data-url');
+      if(url){
+        window.open(url, '_blank');
+        showToast('تم فتح الرابط في نافذة جديدة');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

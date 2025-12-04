@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>موقع فاست كوينز</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:"Cairo", sans-serif;
+      background:#f2f3f7;
+      color:#222;
+    }
+    .app{
+      max-width:520px;
+      margin:0 auto;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      background:#f2f3f7;
+    }
+
+    /* الشريط العلوي */
+    .top-bar{
+      background:#075e54;
+      color:#fff;
+      padding:10px 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 2px 6px rgba(0,0,0,0.18);
+    }
+    .top-left{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .back-btn{
+      width:34px;
+      height:34px;
+      border:none;
+      border-radius:50%;
+      background:rgba(255,255,255,0.2);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+    .back-btn svg{
+      width:18px;
+      height:18px;
+      stroke:#fff;
+      fill:none;
+      stroke-width:1.8;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    .top-title{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .top-title .name{
+      font-weight:600;
+      font-size:0.96rem;
+    }
+    .top-title .status{
+      font-size:0.76rem;
+      opacity:0.9;
+    }
+    .top-right{
+      font-size:0.8rem;
+      opacity:0.9;
+    }
+
+    main{
+      padding:12px 12px 18px;
+      flex:1;
+    }
+
+    .section-title{
+      font-size:0.95rem;
+      font-weight:600;
+      margin-bottom:6px;
+    }
+
+    .card{
+      background:#ffffff;
+      border-radius:16px;
+      padding:10px 12px;
+      border:1px solid #e0e3ec;
+      box-shadow:0 2px 8px rgba(0,0,0,0.03);
+      margin-bottom:12px;
+      font-size:0.86rem;
+      line-height:1.8;
+    }
+
+    .addr-main{
+      font-weight:600;
+      color:#222;
+      margin-bottom:4px;
+    }
+    .addr-note{
+      font-size:0.8rem;
+      color:#666;
+    }
+
+    .map-box{
+      margin-top:6px;
+      border-radius:14px;
+      overflow:hidden;
+      border:1px solid #d2d6e2;
+      background:#dfe6ec;
+      height:220px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      font-size:0.8rem;
+      color:#444;
+      padding:10px;
+    }
+
+    .map-icon{
+      margin-bottom:6px;
+    }
+    .map-icon svg{
+      width:32px;
+      height:32px;
+      stroke:#075e54;
+      fill:none;
+      stroke-width:1.6;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+
+    .open-map-btn{
+      margin-top:10px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:7px 12px;
+      border-radius:999px;
+      background:#00844f;
+      color:#fff;
+      font-size:0.8rem;
+      text-decoration:none;
+      border:none;
+      cursor:pointer;
+      box-shadow:0 3px 8px rgba(0,132,79,0.35);
+    }
+    .open-map-btn svg{
+      width:16px;
+      height:16px;
+      stroke:#fff;
+      fill:none;
+      stroke-width:1.8;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+
+    .info-note{
+      font-size:0.78rem;
+      color:#777;
+      margin-top:6px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- الشريط العلوي -->
+  <header class="top-bar">
+    <div class="top-left">
+      <button class="back-btn" onclick="window.history.back()">
+        <svg viewBox="0 0 24 24">
+          <path d="M15 5l-7 7 7 7"></path>
+        </svg>
+      </button>
+      <div class="top-title">
+        <span class="name">موقع فاست كوينز</span>
+        <span class="status">ذمار • مدينة الشرق • جوار سبأ وحمير للصرافة</span>
+      </div>
+    </div>
+    <div class="top-right">
+      فاست كوينز
+    </div>
+  </header>
+
+  <main>
+    <div class="section-title">العنوان التفصيلي</div>
+    <div class="card">
+      <div class="addr-main">
+        ذمار - مدينة الشرق - خط عتمة<br>
+        جوار سبأ وحمير للصرافة والتحويلات
+      </div>
+      <div class="addr-note">
+        هذا هو الموقع المعتمد للفروع الحالية لفاست كوينز داخل مدينة الشرق.
+      </div>
+
+      <div class="map-box">
+        <div>
+          <div class="map-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21s-5-6.2-5-10a5 5 0 0 1 10 0c0 3.8-5 10-5 10z"></path>
+              <circle cx="12" cy="11" r="2.4"></circle>
+            </svg>
+          </div>
+          <div style="margin-bottom:6px;">
+            معاينة تقريبية لمكان فاست كوينز.<br>
+            الخريطة الكاملة تفتح في تطبيق / موقع جوجل ماب.
+          </div>
+          <!-- زر فتح الخريطة على رابطك بالضبط -->
+          <a class="open-map-btn"
+             href="https://maps.app.goo.gl/tfkb3DJpqWmAhgKaA"
+             target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 12h9"></path>
+              <path d="M12 5l7 7-7 7"></path>
+            </svg>
+            فتح الموقع في خرائط جوجل
+          </a>
+        </div>
+      </div>
+
+      <div class="info-note">
+        في حال لم يفتح الرابط تلقائياً، انسخ الرابط وافتحه مباشرة في تطبيق
+        <strong>Google Maps</strong> على جوالك.
+      </div>
+    </div>
+  </main>
+
+</div>
+
+</body>
+</html>

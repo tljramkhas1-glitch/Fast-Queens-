@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الدخول</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+        }
+        body{
+            background:#e5e7f0;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-family:"Cairo", system-ui, sans-serif;
+        }
+
+        .phone{
+            width:390px;
+            max-width:95vw;
+            background:#f7f4fb;
+            border-radius:28px;
+            padding:20px 18px 22px;
+            box-shadow:0 16px 32px rgba(0,0,0,0.20);
+        }
+
+        .top-image{
+            width:100%;
+            height:150px;
+            border-radius:20px;
+            border:2px dashed #6fae9b;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#1f8b73;
+            font-size:1.1rem;
+            margin-bottom:16px;
+            background:#fcfdfd;
+        }
+
+        .header{
+            text-align:right;
+            margin-bottom:6px;
+        }
+        .header h1{
+            font-size:1.38rem;
+            color:#222;
+            margin-bottom:3px;
+            font-weight:700;
+        }
+        .header p{
+            font-size:0.9rem;
+            color:#7a7a7a;
+        }
+
+        .user-type{
+            width:100%;
+            display:flex;
+            justify-content:center;
+            margin:18px 0 22px;
+        }
+        .user-type-card{
+            width:72%;
+            background:linear-gradient(145deg,#fdfdff,#ececf5);
+            border-radius:16px;
+            border:1px solid #cfd0dd;
+            padding:14px 0 10px;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:6px;
+            box-shadow:0 6px 12px rgba(0,0,0,0.05);
+        }
+        .user-type-icon{
+            width:34px;
+            height:34px;
+            border-radius:50%;
+            background:#e1e2f0;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        .user-type-icon svg{
+            width:19px;
+            height:19px;
+            stroke:#4d4d5a;
+            fill:none;
+            stroke-width:1.7;
+            stroke-linecap:round;
+            stroke-linejoin:round;
+        }
+        .user-type-label{
+            font-size:0.9rem;
+            color:#444;
+        }
+
+        .form-group{
+            margin-bottom:14px;
+        }
+        .field-row{
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+        .field-label{
+            font-size:0.86rem;
+            color:#666;
+            white-space:nowrap;
+        }
+        .field-input-wrap{
+            flex:1;
+            position:relative;
+        }
+        .field-input{
+            width:100%;
+            border-radius:14px;
+            border:1px solid #d1d1dc;
+            padding:9px 12px;
+            font-size:0.95rem;
+            background:#ffffff;
+            outline:none;
+            transition:border-color 0.15s, box-shadow 0.15s;
+        }
+        .field-input:focus{
+            border-color:#1f8b73;
+            box-shadow:0 0 0 2px rgba(18,143,108,0.12);
+        }
+
+        .finger{
+            position:absolute;
+            left:6px;
+            top:50%;
+            transform:translateY(-50%);
+            width:30px;
+            height:30px;
+            border-radius:50%;
+            border:1px solid #d1d1dc;
+            background:#ffffff;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            box-shadow:0 2px 4px rgba(0,0,0,0.04);
+            cursor:pointer;
+        }
+        .finger svg{
+            width:17px;
+            height:17px;
+            stroke:#777;
+            fill:none;
+            stroke-width:1.4;
+            stroke-linecap:round;
+            stroke-linejoin:round;
+        }
+
+        .forgot{
+            margin-top:4px;
+            font-size:0.78rem;
+            text-align:right;
+            color:#777;
+        }
+
+        .login-btn{
+            margin-top:22px;
+            width:100%;
+            border:none;
+            border-radius:10px;
+            padding:13px 0;
+            background:#00844f;
+            color:#ffffff;
+            font-size:1rem;
+            font-weight:600;
+            cursor:pointer;
+            box-shadow:0 8px 14px rgba(0,132,79,0.35);
+        }
+
+        .account-row{
+            margin-top:10px;
+            font-size:0.85rem;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .left-account{
+            color:#777;
+        }
+        .left-account a{
+            color:#c79200;
+            text-decoration:none;
+            margin-right:3px;
+            font-weight:500;
+        }
+
+        .services{
+            margin-top:22px;
+            display:flex;
+            gap:10px;
+        }
+        .service-card{
+            flex:1;
+            background:#ffffff;
+            border-radius:18px;
+            border:1px solid #d2d2dd;
+            padding:10px 4px 8px;
+            text-align:center;
+            font-size:0.8rem;
+            color:#666;
+            box-shadow:0 4px 10px rgba(0,0,0,0.04);
+            cursor:pointer;
+        }
+        .service-icon{
+            width:30px;
+            height:30px;
+            border-radius:50%;
+            border:1px solid #d2d2dd;
+            margin:0 auto 6px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:linear-gradient(145deg,#fdfdff,#f0f1f8);
+        }
+        .service-icon svg{
+            width:17px;
+            height:17px;
+            stroke:#777;
+            fill:none;
+            stroke-width:1.6;
+            stroke-linecap:round;
+            stroke-linejoin:round;
+        }
+
+        /* نافذة منبثقة واحدة للرسائل */
+        .modal-backdrop{
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,0.4);
+            display:none;
+            align-items:center;
+            justify-content:center;
+            z-index:100;
+        }
+        .modal-backdrop.show{
+            display:flex;
+        }
+        .modal-box{
+            width:90%;
+            max-width:360px;
+            background:#ffffff;
+            border-radius:18px;
+            padding:14px 14px 12px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.35);
+            text-align:right;
+        }
+        .modal-title{
+            font-size:0.98rem;
+            font-weight:700;
+            margin-bottom:6px;
+            color:#222;
+        }
+        .modal-text{
+            font-size:0.84rem;
+            color:#444;
+            margin-bottom:10px;
+            white-space:pre-wrap;
+            line-height:1.7;
+        }
+        .modal-actions{
+            display:flex;
+            justify-content:flex-end;
+        }
+        .modal-btn{
+            border:none;
+            border-radius:999px;
+            padding:7px 16px;
+            font-size:0.85rem;
+            background:#00844f;
+            color:#fff;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone">
+
+  <img src="فاست.jpg" class="top-image">
+
+    <div class="header">
+        <h1>مرحباً بعودتك</h1>
+        <p>قم بتسجيل الدخول</p>
+    </div>
+
+    <div class="user-type">
+        <div class="user-type-card">
+            <div class="user-type-icon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="3.2"></circle>
+                    <path d="M6 18c1.4-3 2.9-4.5 6-4.5s4.6 1.5 6 4.5"></path>
+                </svg>
+            </div>
+            <div class="user-type-label">عميل</div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="field-row">
+            <div class="field-input-wrap">
+                <!-- رقم الموبايل -->
+                <input id="phoneInput" type="tel" class="field-input">
+            </div>
+            <div class="field-label">رقم الموبايل</div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="field-row">
+            <div class="field-input-wrap">
+                <!-- كلمة المرور -->
+                <input id="passwordInput" type="password" class="field-input">
+                <!-- زر "بصمة" لتسجيل الدخول السريع -->
+                <div class="finger" id="fingerLogin">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M8 9a4 4 0 0 1 8 0c0 5-1 7-2 9"></path>
+                        <path d="M10 10a2.5 2.5 0 0 1 5 0c0 3-0.7 4.5-1.3 5.7"></path>
+                        <path d="M9 14c.4 1.5 1 2.5 1.6 3.3"></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="field-label">كلمة المرور</div>
+        </div>
+        <div class="forgot">نسيت كلمة المرور؟</div>
+    </div>
+
+    <button class="login-btn" id="loginBtn">تسجيل الدخول</button>
+
+    <div class="account-row">
+        <div class="left-account">
+            لا تمتلك حساب؟
+            <a href="index1.html">إنشاء حساب</a>
+        </div>
+    </div>
+
+    <!-- الأيقونات مع الروابط -->
+    <div class="services">
+        <div class="service-card" onclick="location.href='chat.html'">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M5 19l1.5-3A7 7 0 1 1 19 11a7 7 0 0 1-7 7c-1.1 0-2-.2-2.7-.5L5 19z"></path>
+                </svg>
+            </div>
+            خدمة العملاء
+        </div>
+
+        <div class="service-card" onclick="location.href='locations.html'">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 21s-5-6.2-5-10a5 5 0 0 1 10 0c0 3.8-5 10-5 10z"></path>
+                    <circle cx="12" cy="11" r="2.2"></circle>
+                </svg>
+            </div>
+            نقاط الخدمة
+        </div>
+
+        <div class="service-card" onclick="location.href='call.html'">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 4l2-1 2 4-1.5 1c.5 1.1 1.3 2.1 2.3 3.1 1 .9 2 1.6 3.1 2.2l1-1.6 4 2-1 2.1c-.3.7-.9 1.2-1.7 1.4-1.4.3-3.7-.5-6.5-3.1-2.8-2.7-3.7-5-3.4-6.5.1-.8.6-1.4 1.2-1.7z"></path>
+                </svg>
+            </div>
+            الرقم المجاني
+        </div>
+    </div>
+
+</div>
+
+<!-- مودال الرسائل -->
+<div class="modal-backdrop" id="msgModal">
+  <div class="modal-box">
+    <div class="modal-title" id="modalTitle">رسالة</div>
+    <div class="modal-text" id="modalText"></div>
+    <div class="modal-actions">
+      <button class="modal-btn" id="modalBtn">حسناً</button>
+    </div>
+  </div>
+</div>
+
+<!-- سكربت تسجيل الدخول -->
+<script type="module" src="login.js?v=1"></script>
+
+</body>
+</html>

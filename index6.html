@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>طلب شراء - فاست كوينز</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+    body{
+      font-family:"Cairo", sans-serif;
+      background:#f2f3f7;
+      color:#222;
+    }
+
+    .app{
+      max-width:520px;
+      margin:0 auto;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      background:#f2f3f7;
+    }
+
+    /* الشريط العلوي */
+    .top-bar{
+      background:#00844f;
+      color:#fff;
+      padding:8px 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      font-size:0.9rem;
+    }
+    .top-left{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .back-btn{
+      width:32px;
+      height:32px;
+      border-radius:50%;
+      border:none;
+      background:rgba(255,255,255,0.12);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+    .back-btn svg{
+      width:16px;
+      height:16px;
+      fill:none;
+      stroke:#fff;
+      stroke-width:1.6;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    .top-title{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .top-title .name{
+      font-weight:600;
+      font-size:0.95rem;
+    }
+    .top-title .status{
+      font-size:0.75rem;
+      opacity:0.9;
+    }
+    .top-right{
+      font-size:0.75rem;
+      opacity:0.9;
+    }
+
+    .content{
+      padding:12px 12px 20px;
+      flex:1;
+    }
+
+    .page-title{
+      font-size:1rem;
+      font-weight:600;
+      margin-bottom:4px;
+    }
+    .page-sub{
+      font-size:0.78rem;
+      color:#666;
+      margin-bottom:12px;
+    }
+
+    .card{
+      background:#ffffff;
+      border-radius:16px;
+      padding:12px 12px 14px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.03);
+      border:1px solid #e0e3ec;
+      margin-bottom:10px;
+    }
+
+    .field{
+      margin-bottom:10px;
+    }
+    .field label{
+      display:block;
+      font-size:0.8rem;
+      margin-bottom:4px;
+      color:#444;
+    }
+    .field input,
+    .field select{
+      width:100%;
+      border-radius:10px;
+      border:1px solid #d2d6e2;
+      padding:7px 9px;
+      font-family:"Cairo", sans-serif;
+      font-size:0.83rem;
+      outline:none;
+      background:#fdfdff;
+    }
+    .field input:focus,
+    .field select:focus{
+      border-color:#00844f;
+      box-shadow:0 0 0 1px rgba(0,132,79,0.12);
+    }
+
+    .hint{
+      font-size:0.72rem;
+      color:#888;
+      margin-top:-4px;
+      margin-bottom:6px;
+    }
+
+    /* قسم طريقة الدفع */
+    .section-title{
+      font-size:0.85rem;
+      font-weight:600;
+      margin-bottom:6px;
+      color:#333;
+    }
+
+    .pay-note{
+      font-size:0.74rem;
+      color:#777;
+      margin-bottom:6px;
+    }
+
+    .radio-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px 10px;
+      margin-top:4px;
+    }
+    .radio-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      border-radius:999px;
+      border:1px solid #d2d6e2;
+      padding:4px 8px;
+      font-size:0.75rem;
+      cursor:pointer;
+      background:#f9fafc;
+    }
+    .radio-chip input{
+      accent-color:#00844f;
+    }
+
+    .sub-box{
+      margin-top:8px;
+      padding:8px 9px;
+      border-radius:12px;
+      background:#f7f9ff;
+      border:1px solid #d6def5;
+      font-size:0.78rem;
+    }
+
+    .sub-title{
+      font-size:0.8rem;
+      font-weight:600;
+      margin-bottom:4px;
+      color:#32415e;
+    }
+
+    .sub-line{
+      font-size:0.78rem;
+      margin-bottom:2px;
+    }
+
+    .sub-field{
+      margin-bottom:6px;
+    }
+    .sub-field label{
+      display:block;
+      font-size:0.76rem;
+      margin-bottom:2px;
+      color:#555;
+    }
+    .sub-field input{
+      width:100%;
+      border-radius:8px;
+      border:1px solid #ccd2e2;
+      padding:6px 8px;
+      font-family:"Cairo", sans-serif;
+      font-size:0.8rem;
+      outline:none;
+      background:#ffffff;
+    }
+    .sub-field input:focus{
+      border-color:#00844ف;
+    }
+
+    .sub-radio-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px 8px;
+      margin:4px 0 4px;
+      font-size:0.76rem;
+    }
+    .sub-radio-row label{
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      padding:3px 7px;
+      border-radius:999px;
+      border:1px solid #d2d6e2;
+      background:#فdfdff;
+      cursor:pointer;
+    }
+    .sub-radio-row input{
+      accent-color:#00844f;
+    }
+
+    .divider-text{
+      font-size:0.7rem;
+      color:#999;
+      text-align:center;
+      margin:6px 0;
+    }
+
+    .fee-note{
+      font-size:0.74rem;
+      color:#a04b00;
+      background:#fff5e6;
+      border-radius:10px;
+      padding:6px 8px;
+      border:1px solid #ffddb0;
+      margin-top:6px;
+    }
+
+    /* زر الإرسال */
+    .submit-wrap{
+      margin-top:12px;
+    }
+    .submit-btn{
+      width:100%;
+      border:none;
+      padding:9px 0;
+      border-radius:999px;
+      background:#00844f;
+      color:#fff;
+      font-size:0.9rem;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 4px 10px rgba(0,132,79,0.3);
+    }
+    .submit-btn:active{
+      transform:scale(0.97);
+    }
+
+    .bottom-hint{
+      font-size:0.7rem;
+      color:#888;
+      text-align:center;
+      margin-top:6px;
+    }
+
+    /* النافذة المنبثقة */
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.35);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:50;
+    }
+    .modal-backdrop.show{
+      display:flex;
+    }
+    .modal{
+      width:100%;
+      max-width:420px;
+      background:#ffffff;
+      border-radius:16px;
+      padding:14px 14px 12px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.35);
+    }
+    .modal-title{
+      font-size:0.95rem;
+      font-weight:600;
+      margin-bottom:4px;
+      color:#333;
+    }
+    .modal-text{
+      font-size:0.8rem;
+      color:#444;
+      margin-bottom:8px;
+      white-space:pre-wrap;
+    }
+    .modal-fee{
+      font-size:0.78rem;
+      color:#a04b00;
+      background:#fff5e6;
+      border-radius:10px;
+      padding:6px 8px;
+      border:1px solid #ffddb0;
+      margin-bottom:10px;
+    }
+    .modal-btns{
+      display:flex;
+      gap:8px;
+      margin-top:4px;
+    }
+    .modal-btn{
+      flex:1;
+      border-radius:999px;
+      border:none;
+      padding:8px 0;
+      font-size:0.85rem;
+      cursor:pointer;
+    }
+    .modal-btn.primary{
+      background:#00844f;
+      color:#fff;
+    }
+    .modal-btn.secondary{
+      background:#f1f1f4;
+      color:#333;
+    }
+
+    .toast{
+      position:fixed;
+      bottom:16px;
+      right:0;
+      left:0;
+      margin:auto;
+      max-width:320px;
+      background:#323232;
+      color:#fff;
+      font-size:0.75rem;
+      padding:7px 10px;
+      border-radius:999px;
+      text-align:center;
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .18s ease-out, transform .18s ease-out;
+      transform:translateY(8px);
+      z-index:60;
+    }
+    .toast.show{
+      opacity:1;
+      pointer-events:auto;
+      transform:translateY(0);
+    }
+
+    .wa-link{
+      color:#00844f;
+      font-weight:600;
+      text-decoration:none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- الشريط العلوي -->
+  <header class="top-bar">
+    <div class="top-left">
+      <button class="back-btn" onclick="window.history.back()">
+        <svg viewBox="0 0 24 24">
+          <path d="M15 5l-7 7 7 7"></path>
+        </svg>
+      </button>
+      <div class="top-title">
+        <span class="name">طلب شراء</span>
+        <span class="status">أدخل بياناتك ثم اختر طريقة الدفع المناسبة</span>
+      </div>
+    </div>
+    <div class="top-right">
+      فاست كوينز
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="page-title">نموذج طلب شراء</div>
+    <div class="page-sub">
+      يرجى تعبئة البيانات بدقة، وسيتم ربط هذه الصفحة بقاعدة البيانات لاحقاً.
+    </div>
+
+    <!-- بيانات أساسية -->
+    <form id="buyForm">
+      <div class="card">
+        <div class="field">
+          <label for="fullName">الاسم الكامل</label>
+          <input type="text" id="fullName" name="fullName" placeholder="مثال: مجدي أمين غالب المرقب">
+        </div>
+
+        <div class="field">
+          <label for="phone">رقم الهاتف</label>
+          <input type="tel" id="phone" name="phone" placeholder="+967 7XXXXXXXX">
+        </div>
+
+        <div class="field">
+          <label for="userId">المعرّف / العنوان</label>
+          <input type="text" id="userId" name="userId" placeholder="اسم المستخدم أو عنوان المحفظة أو ID">
+        </div>
+
+        <div class="field">
+          <label for="platform">اسم المنصّة</label>
+          <input type="text" id="platform" name="platform" placeholder="مثال: Binance / Bybit / لعبة / تطبيق">
+        </div>
+
+        <div class="field">
+          <label for="amount">المبلغ المطلوب شراؤه</label>
+          <input type="number" id="amount" name="amount" placeholder="أدخل المبلغ">
+        </div>
+
+        <div class="hint">
+          سيتم لاحقاً احتساب العمولة ٢٫٥٪ بشكل آلي وربط الطلب بقاعدة البيانات.
+        </div>
+      </div>
+
+      <!-- طريقة الدفع -->
+      <div class="card">
+        <div class="section-title">طريقة الدفع</div>
+        <div class="pay-note">
+          اختر الطريقة التي ستدفع من خلالها، وسيظهر لك شرح إضافي حسب اختيارك.
+        </div>
+
+        <div class="field">
+          <label for="payMethod">اختر طريقة الدفع</label>
+          <select id="payMethod" name="payMethod">
+            <option value="">– اختر –</option>
+            <option value="jeeb">جوالي</option>
+            <option value="jeeb">جيب</option>
+            <option value="cash">كاش</option>
+            <option value="onecash">ONE كاش</option>
+            <option value="mobilemoney">موبايل موني</option>
+            <option value="wallet">محفظتي</option>
+            <option value="shamel">شامل موني</option>
+            <option value="local">حوالة محلية</option>
+            <option value="kuraimi">كريمي</option>
+          </select>
+        </div>
+
+        <!-- 💳 تفاصيل المحافِظ: جيب، جوالي، كاش، ONE كاش، موبايل موني، محفظتي، شامل موني -->
+        <div id="walletBox" class="sub-box" style="display:none;">
+          <div class="sub-title">تفاصيل المحفظة / طريقة الدفع</div>
+          <div class="sub-line">اختر نوع العملية:</div>
+          <div class="sub-radio-row">
+            <label>
+              <input type="radio" name="walletType" value="deposit">
+              <span>إيداع</span>
+            </label>
+            <label>
+              <input type="radio" name="walletType" value="cashout">
+              <span>سحب نقدي</span>
+            </label>
+          </div>
+
+          <!-- إيداع -->
+          <div id="walletDepositBox" style="display:none; margin-top:6px;">
+            <div class="sub-line">
+              قم بالإيداع إلى البيانات التالية، ثم اضغط إرسال الطلب:
+            </div>
+            <div class="sub-line"><strong>رقم الهاتف:</strong> 737311305</div>
+            <div class="sub-line"><strong>الاسم:</strong> مجدي أمين غالب المرقب</div>
+          </div>
+
+          <!-- سحب نقدي -->
+          <div id="walletCashoutBox" style="display:none; margin-top:6px;">
+            <div class="sub-line">أدخل بيانات عملية السحب النقدي:</div>
+
+            <div class="sub-field">
+              <label for="cashoutName">الاسم</label>
+              <input type="text" id="cashoutName" name="cashoutName" placeholder="الاسم صاحب العملية">
+            </div>
+
+            <div class="sub-field">
+              <label for="cashoutPhone">رقم الهاتف / المحفظة</label>
+              <input type="tel" id="cashoutPhone" name="cashoutPhone" placeholder="رقم المحفظة أو الهاتف">
+            </div>
+
+            <div class="sub-field">
+              <label for="cashoutAmount">المبلغ المطلوب سحبه</label>
+              <input type="number" id="cashoutAmount" name="cashoutAmount" placeholder="المبلغ">
+            </div>
+
+            <div class="sub-field">
+              <label for="cashoutCode">رمز السحب / الكود</label>
+              <input type="text" id="cashoutCode" name="cashoutCode" placeholder="الرمز المرتبط بعملية السحب">
+            </div>
+          </div>
+        </div>
+
+        <!-- حوالة محلية -->
+        <div id="localBox" class="sub-box" style="display:none;">
+          <div class="sub-title">بيانات الحوالة المحلية</div>
+          <div class="sub-line">
+            قم بعمل حوالة محلية إلى البيانات التالية:
+          </div>
+          <div class="sub-line"><strong>الاسم:</strong> مجدي أمين غالب المرقب</div>
+          <div class="sub-line"><strong>رقم الهاتف:</strong> 781400883</div>
+        </div>
+
+        <!-- كريمي -->
+        <div id="kuraimiBox" class="sub-box" style="display:none;">
+          <div class="sub-title">الدفع عبر كريمي</div>
+          <div class="sub-line">اختر نوع العملية:</div>
+          <div class="sub-radio-row">
+            <label>
+              <input type="radio" name="kuraimiType" value="transfer">
+              <span>حوالة كريمي</span>
+            </label>
+            <label>
+              <input type="radio" name="kuraimiType" value="deposit">
+              <span>إيداع في حساب كريمي</span>
+            </label>
+          </div>
+
+          <!-- حوالة كريمي -->
+          <div id="kuraimiTransferBox" style="display:none; margin-top:6px;">
+            <div class="sub-line">
+              قم بعمل حوالة كريمي إلى البيانات التالية:
+            </div>
+            <div class="sub-line"><strong>الاسم:</strong> مجدي أمين غالب أحمد المرقب</div>
+            <div class="sub-line"><strong>رقم الهاتف:</strong> 781400883</div>
+          </div>
+
+          <!-- إيداع كريمي -->
+          <div id="kuraimiDepositBox" style="display:none; margin-top:6px;">
+            <div class="sub-line"><strong>حساباتي كريمي:</strong></div>
+            <div class="sub-line">يمني: 3177689741</div>
+            <div class="sub-line">دولار: 3177740771</div>
+            <div class="sub-line">سعودي: 3177709734</div>
+            <div class="divider-text">–</div>
+            <div class="sub-line"><strong>الاسم:</strong> مجدي أمين غالب أحمد المرقب</div>
+          </div>
+        </div>
+
+        <div class="fee-note">
+          ملاحظة: عمولة الخدمة ٢٫٥٪ سيتم خصمها من المبلغ النهائي.
+        </div>
+      </div>
+
+      <div class="submit-wrap">
+        <button type="submit" class="submit-btn">إرسال الطلب</button>
+        <div class="bottom-hint">
+          إرسال الطلب لا يعني التنفيذ الفوري، سيتم مراجعة البيانات والتأكيد معك لاحقاً.
+        </div>
+      </div>
+    </form>
+  </main>
+
+</div>
+
+<!-- نافذة التأكيد / عرض الرقم المرجعي -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle">تأكيد عملية الدفع</div>
+    <div class="modal-text" id="modalText">
+      هل قمت الآن بالإيداع أو التحويل بالمبلغ الذي أدخلته في النموذج؟
+    </div>
+    <div class="modal-fee" id="modalRefBox">
+      تنبيه: عمولة الخدمة ٢٫٥٪ سيتم خصمها من المبلغ الذي سيتم التعامل به.
+    </div>
+    <div class="modal-btns">
+      <button type="button" class="modal-btn primary" id="btnPaid">حسناً</button>
+      <button type="button" class="modal-btn secondary" id="btnNotPaid">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 🔥 سكربت موحد: واجهة + ربط Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import {
+    getDatabase,
+    ref as dbRef,
+    push,
+    serverTimestamp,
+    runTransaction,
+    query,
+    orderByChild,
+    equalTo,
+    get
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+  // إعدادات Firebase (نفس مشروعك)
+  const firebaseConfig = {
+    apiKey: "AIzaSyChQZ5_9wKz73-fONcTmipi54HUajwczkY",
+    authDomain: "fast-queens.firebaseapp.com",
+    projectId: "fast-queens",
+    storageBucket: "fast-queens.firebasestorage.app",
+    messagingSenderId: "651828148450",
+    appId: "1:651828148450:web:333947765bdd2d1e10c6bb",
+    measurementId: "G-L8X6CDY98L",
+    databaseURL: "https://fast-queens-default-rtdb.firebaseio.com"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // عناصر الواجهة
+  const payMethod          = document.getElementById('payMethod');
+  const walletBox          = document.getElementById('walletBox');
+  const walletDepositBox   = document.getElementById('walletDepositBox');
+  const walletCashoutBox   = document.getElementById('walletCashoutBox');
+  const localBox           = document.getElementById('localBox');
+  const kuraimiBox         = document.getElementById('kuraimiBox');
+  const kuraimiTransferBox = document.getElementById('kuraimiTransferBox');
+  const kuraimiDepositBox  = document.getElementById('kuraimiDepositBox');
+
+  const buyForm     = document.getElementById('buyForm');
+  const confirmModal= document.getElementById('confirmModal');
+  const btnPaid     = document.getElementById('btnPaid');
+  const btnNotPaid  = document.getElementById('btnNotPaid');
+  const toast       = document.getElementById('toast');
+  const modalTitle  = document.getElementById('modalTitle');
+  const modalText   = document.getElementById('modalText');
+  const modalRefBox = document.getElementById('modalRefBox');
+  const submitBtn   = document.querySelector('.submit-btn');
+
+  let lastRefCode   = null; // حفظ الرقم المرجعي في الجلسة الحالية
+
+  // مفاتيح التخزين المحلي لكل مستخدم (على نفس المتصفح)
+  const STORAGE_REF_KEY   = "fq_lastRefCode";
+  const STORAGE_PHONE_KEY = "fq_lastPhone";
+
+  function showToast(text){
+    toast.textContent = text;
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'), 2500);
+  }
+
+  function hideAllPaymentBoxes(){
+    walletBox.style.display          = 'none';
+    walletDepositBox.style.display   = 'none';
+    walletCashoutBox.style.display   = 'none';
+    localBox.style.display           = 'none';
+    kuraimiBox.style.display         = 'none';
+    kuraimiTransferBox.style.display = 'none';
+    kuraimiDepositBox.style.display  = 'none';
+  }
+
+  payMethod.addEventListener('change', ()=>{
+    hideAllPaymentBoxes();
+    const val = payMethod.value;
+    const walletMethods = ["jeeb","cash","onecash","mobilemoney","wallet","shamel"];
+
+    if(walletMethods.includes(val)){
+      walletBox.style.display = 'block';
+    }else if(val === 'local'){
+      localBox.style.display = 'block';
+    }else if(val === 'kuraimi'){
+      kuraimiBox.style.display = 'block';
+    }
+  });
+
+  // تبديل نوع عملية المحفظة
+  document.querySelectorAll('input[name="walletType"]').forEach(r=>{
+    r.addEventListener('change', ()=>{
+      walletDepositBox.style.display = 'none';
+      walletCashoutBox.style.display = 'none';
+      if(r.value === 'deposit'){
+        walletDepositBox.style.display = 'block';
+      }else if(r.value === 'cashout'){
+        walletCashoutBox.style.display = 'block';
+      }
+    });
+  });
+
+  // تبديل نوع كريمي
+  document.querySelectorAll('input[name="kuraimiType"]').forEach(r=>{
+    r.addEventListener('change', ()=>{
+      kuraimiTransferBox.style.display = 'none';
+      kuraimiDepositBox.style.display = 'none';
+      if(r.value === 'transfer'){
+        kuraimiTransferBox.style.display = 'block';
+      }else if(r.value === 'deposit'){
+        kuraimiDepositBox.style.display = 'block';
+      }
+    });
+  });
+
+  // توليد رقم مرجعي FT + 9 أرقام
+  function generateRefCode(){
+    const num = Math.floor(100000000 + Math.random() * 900000000); // 9 أرقام
+    return "FT" + num;
+  }
+
+  // زيادة رقم السند (1,2,3,...) في مسار meta/buyLastId
+  async function getNextSerial(){
+    const counterRef = dbRef(db, "meta/buyLastId");
+    const res = await runTransaction(counterRef, current => {
+      if(current === null || current === undefined) return 1;
+      return current + 1;
+    });
+    return res.snapshot.val();
+  }
+
+  // فحص إذا عنده طلب معلق بنفس رقم الهاتف (من القاعدة)
+  async function hasPendingRequest(phone){
+    if(!phone) return false;
+    const q = query(
+      dbRef(db, "buyRequests"),
+      orderByChild("phone"),
+      equalTo(phone)
+    );
+    const snap = await get(q);
+    if(!snap.exists()) return false;
+    const data = snap.val();
+    return Object.values(data).some(o => o && o.status === "pending");
+  }
+
+  // 🔒 منع إرسال طلب جديد لو عنده رقم مرجعي مخزّن في نفس المتصفح مع التحقق من القاعدة
+  async function blockIfPendingByStorage(){
+    const storedRef   = localStorage.getItem(STORAGE_REF_KEY);
+    const storedPhone = localStorage.getItem(STORAGE_PHONE_KEY);
+
+    if(!storedRef || !storedPhone){
+      return false;
+    }
+
+    try{
+      const q = query(
+        dbRef(db, "buyRequests"),
+        orderByChild("refCode"),
+        equalTo(storedRef)
+      );
+      const snap = await get(q);
+
+      // لو الطلب غير موجود نمسح التخزين
+      if(!snap.exists()){
+        localStorage.removeItem(STORAGE_REF_KEY);
+        localStorage.removeItem(STORAGE_PHONE_KEY);
+        return false;
+      }
+
+      const data  = snap.val();
+      const first = Object.values(data)[0];
+
+      // لو الطلب ليس pending (مثلاً approved) نسمح بطلب جديد
+      if(!first || first.status !== "pending"){
+        localStorage.removeItem(STORAGE_REF_KEY);
+        localStorage.removeItem(STORAGE_PHONE_KEY);
+        return false;
+      }
+
+      // هنا فقط إذا ما زال الطلب pending
+      const waText = encodeURIComponent("السلام عليكم، الرقم المرجعي لطلب الشراء هو: " + storedRef);
+      const waLink = "https://wa.me/967781400883?text=" + waText;
+
+      modalTitle.textContent = "لديك طلب قيد المعالجة";
+      modalText.innerHTML =
+        "ما زال لديك طلب شراء قيد المعالجة بالرقم المرجعي:\n" +
+        "« " + storedRef + " »\n\n" +
+        "لا يمكنك إرسال طلب جديد حتى يتم اعتماد هذا الطلب من فاست كوينز.";
+      modalRefBox.innerHTML =
+        "اضغط على الرقم لفتح واتساب مباشرة وإرسال الرقم المرجعي:\n" +
+        '<a class="wa-link" href="' + waLink + '" target="_blank">+967781400883</a>';
+
+      confirmModal.classList.add('show');
+      showToast("لديك طلب قيد المعالجة برقم: " + storedRef);
+      return true;
+
+    }catch(err){
+      console.error("blockIfPendingByStorage check error:", err);
+      return false;
+    }
+  }
+
+  // إرسال النموذج وحفظه في القاعدة
+  buyForm.addEventListener('submit', async function(e){
+    e.preventDefault();
+
+    // أولاً: قفل بالمتصفح نفسه مع التحقق من القاعدة
+    const blocked = await blockIfPendingByStorage();
+    if(blocked){
+      return;
+    }
+
+    const fullName = document.getElementById('fullName').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+    const userId   = document.getElementById('userId').value.trim();
+    const platform = document.getElementById('platform').value.trim();
+    const amount   = document.getElementById('amount').value.trim();
+    const method   = payMethod.value;
+
+    if(!fullName || !phone || !platform || !amount || !method){
+      showToast("رجاءً أكمل الحقول الأساسية أولاً.");
+      return;
+    }
+
+    // ثانياً: منع أكثر من عملية معلّقة لنفس رقم الهاتف من جهة القاعدة
+    try{
+      const pending = await hasPendingRequest(phone);
+      if(pending){
+        showToast("لديك طلب شراء قيد المعالجة بهذا الرقم. استخدم الرقم المرجعي السابق.");
+        return;
+      }
+    }catch(err){
+      console.error("خطأ أثناء فحص الطلبات المعلقة:", err);
+    }
+
+    // رقم مرجعي ورقم سند
+    const refCode = generateRefCode();
+    lastRefCode   = refCode;
+    let serial    = 0;
+
+    try{
+      serial = await getNextSerial();
+    }catch(err){
+      console.error("خطأ في رقم السند:", err);
+      // لو فشل، نخليه 0 وما نوقف العملية
+    }
+
+    // بيانات إضافية للمحفظة / كريمي
+    const walletTypeEl  = document.querySelector('input[name="walletType"]:checked');
+    const walletType    = walletTypeEl ? walletTypeEl.value : "";
+
+    const kuraimiTypeEl = document.querySelector('input[name="kuraimiType"]:checked');
+    const kuraimiType   = kuraimiTypeEl ? kuraimiTypeEl.value : "";
+
+    const data = {
+      fullName,
+      phone,
+      userId,
+      platform,
+      amount: parseFloat(amount),
+      payMethod: method,
+      walletType,
+      cashoutName:   document.getElementById('cashoutName').value.trim(),
+      cashoutPhone:  document.getElementById('cashoutPhone').value.trim(),
+      cashoutAmount: document.getElementById('cashoutAmount').value.trim(),
+      cashoutCode:   document.getElementById('cashoutCode').value.trim(),
+      kuraimiType,
+      serial,           // رقم السند 1,2,3,...
+      refCode,          // الرقم المرجعي FTXXXXXXXXX
+      status: "pending",
+      createdAt: serverTimestamp()
+    };
+
+    try{
+      await push(dbRef(db, "buyRequests"), data);
+
+      // تخزين الرقم المرجعي والرقم في المتصفح لقفل الطلبات الجديدة
+      localStorage.setItem(STORAGE_REF_KEY, refCode);
+      localStorage.setItem(STORAGE_PHONE_KEY, phone);
+
+      // تعطيل زر الإرسال بعد أول طلب
+      submitBtn.disabled = true;
+      submitBtn.textContent = "تم إرسال الطلب";
+
+      const waText = encodeURIComponent("السلام عليكم، الرقم المرجعي لطلب الشراء هو: " + refCode);
+      const waLink = "https://wa.me/967781400883?text=" + waText;
+
+      modalTitle.textContent = "تم تسجيل طلبك بنجاح";
+      modalText.innerHTML =
+        "الرقم المرجعي لطلبك هو:\n" +
+        "« " + refCode + " »\n\n" +
+        "يرجى نسخ هذا الرقم وإرساله إلى واتساب فاست كوينز لإتمام عملية الشراء.";
+      modalRefBox.innerHTML =
+        "اضغط على الرقم لفتح واتساب مباشرة:\n" +
+        '<a class="wa-link" href="' + waLink + '" target="_blank">+967781400883</a>';
+
+      confirmModal.classList.add('show');
+
+    }catch(err){
+      console.error("خطأ في حفظ الطلب:", err);
+      showToast("حدث خطأ أثناء حفظ الطلب. حاول مرة أخرى.");
+    }
+  });
+
+  btnPaid.addEventListener('click', ()=>{
+    confirmModal.classList.remove('show');
+    if(lastRefCode){
+      showToast("تم تسجيل طلبك برقم مرجعي: " + lastRefCode);
+    }else{
+      showToast("تم إغلاق الرسالة.");
+    }
+  });
+
+  btnNotPaid.addEventListener('click', ()=>{
+    confirmModal.classList.remove('show');
+  });
+
+  // إغلاق النافذة عند الضغط خارجها
+  confirmModal.addEventListener('click', (e)=>{
+    if(e.target === confirmModal){
+      confirmModal.classList.remove('show');
+    }
+  });
+</script>
+
+</body>
+</html>

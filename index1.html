@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إنشاء حساب</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+        body{
+            background:#e5e7f0;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:flex-start;
+            padding-top:20px;
+            font-family:"Cairo",sans-serif;
+        }
+
+        .phone{
+            width:390px;
+            max-width:95vw;
+            background:#f7f4fb;
+            border-radius:26px;
+            padding:20px 18px 24px;
+            box-shadow:0 16px 32px rgba(0,0,0,0.2);
+        }
+
+        /* مكان الصورة */
+        .top-image{
+            width:100%;
+            height:150px;
+            border-radius:20px;
+            border:2px dashed #6fae9b;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#1f8b73;
+            font-size:1.1rem;
+            margin-bottom:16px;
+            background:#fcfdfd;
+        };
+        }
+
+        /* العنوان */
+        .header{
+            text-align:right;
+            margin-bottom:20px;
+        }
+        .header h1{
+            font-size:1.3rem;
+            font-weight:700;
+            color:#222;
+        }
+        .header p{
+            font-size:0.87rem;
+            color:#6e6e6e;
+        }
+
+        /* الحقول */
+        .row{
+            display:flex;
+            gap:8px;
+            margin-bottom:8px;
+        }
+        .input-box{
+            flex:1;
+            border:1px solid #d0d0dd;
+            border-radius:14px;
+            background:white;
+            padding:17px 3px;
+            font-size:0.75rem;
+            color:#444;
+        }
+        .full{
+            width:100%;
+        }
+
+        /* اختيار الدولة + علم اليمن الصحيح */
+        .country-select{
+            width:96px;
+            border:1px solid #d0d0dd;
+            border-radius:14px;
+            background:#fff;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:7px 4px;
+            gap:6px;
+            font-size:0.85rem;
+        }
+        .country-flag{
+            width:26px;
+            height:18px;
+            border-radius:3px;
+            background:red;          
+            overflow:hidden;
+            border:1px solid #999;
+            position:relative;
+        }
+        .country-flag::before{
+            content:"";
+            position:absolute;
+            width:100%;
+            height:34%;
+            top:33%;
+            background:#ffffff;      
+        }
+        .country-flag::after{
+            content:"";
+            position:absolute;
+            width:100%;
+            height:33%;
+            bottom:0;
+            background:#000000;      
+        }
+        .country-code{
+            font-size:0.9rem;
+        }
+
+        /* الجنس */
+        .gender-row{
+            display:flex;
+            gap:8px;
+            margin-top:6px;
+        }
+        .gender-box{
+            flex:1;
+            border:1px solid #d0d0dd;
+            border-radius:18px;
+            background:white;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:6px;
+            padding:8px;
+            font-size:0.86rem;
+            cursor:pointer;
+            transition:.18s;
+        }
+        .gender-box svg{
+            width:18px;
+            height:18px;
+            stroke:#333;
+            fill:none;
+            stroke-width:1.6;
+            stroke-linecap:round;
+            stroke-linejoin:round;
+        }
+        /* ✅ حالة مختارة لذكر/أنثى */
+        .gender-box.selected{
+            border-color:#00844f;
+            background:#f3fdf8;
+            box-shadow:0 0 0 1px rgba(0,132,79,0.18);
+        }
+
+        /* الشروط */
+        .terms{
+            margin-top:14px;
+            font-size:0.88rem;
+            display:flex;
+            align-items:center;
+            gap:6px;
+            color:#444;
+        }
+
+        .login-btn{
+            width:100%;
+            margin-top:16px;
+            border:none;
+            border-radius:10px;
+            padding:13px 0;
+            background:#00844f;
+            color:white;
+            font-size:0.95rem;
+            font-weight:600;
+            cursor:pointer;
+            box-shadow:0 8px 14px rgba(0,132,79,0.28);
+        }
+
+        .have-account{
+            margin-top:10px;
+            text-align:center;
+            font-size:0.9rem;
+        }
+        .have-account a{
+            color:#c89200;
+            font-weight:600;
+            text-decoration:none;
+        }
+
+        /* الأيقونات السفلية */
+        .services{
+            margin-top:20px;
+            display:flex;
+            gap:10px;
+        }
+        .service-card{
+            flex:1;
+            background:white;
+            border-radius:16px;
+            border:1px solid #d2d2dd;
+            padding:10px 4px 8px;
+            text-align:center;
+            font-size:0.78rem;
+            color:#666;
+            box-shadow:0 4px 10px rgba(0,0,0,0.04);
+            cursor:pointer;
+        }
+        .service-icon{
+            width:30px;
+            height:30px;
+            border-radius:50%;
+            border:1px solid #d2d2dd;
+            background:linear-gradient(145deg,#fdfdff,#f0f1f8);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin:0 auto 6px;
+        }
+        .service-icon svg{
+            width:17px;
+            height:17px;
+            stroke:#777;
+            fill:none;
+            stroke-width:1.6;
+            stroke-linecap:round;
+            stroke-linejoin:round;
+        }
+
+        /* نافذة منبثقة واحدة لكل الرسائل */
+        .modal-backdrop{
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,0.4);
+            display:none;
+            align-items:center;
+            justify-content:center;
+            z-index:100;
+        }
+        .modal-backdrop.show{
+            display:flex;
+        }
+        .modal-box{
+            width:90%;
+            max-width:360px;
+            background:#ffffff;
+            border-radius:18px;
+            padding:14px 14px 12px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.35);
+            text-align:right;
+        }
+        .modal-title{
+            font-size:0.98rem;
+            font-weight:700;
+            margin-bottom:6px;
+            color:#222;
+        }
+        .modal-text{
+            font-size:0.84rem;
+            color:#444;
+            margin-bottom:10px;
+            white-space:pre-wrap;
+            line-height:1.7;
+        }
+        .modal-actions{
+            display:flex;
+            justify-content:flex-end;
+        }
+        .modal-btn{
+            border:none;
+            border-radius:999px;
+            padding:7px 16px;
+            font-size:0.85rem;
+            background:#00844f;
+            color:#fff;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone">
+
+    <img src="فاست.jpg" class="top-image">
+
+    <div class="header">
+        <h1>مرحبًا بك في فاست كوينز</h1>
+        <p>قم بإنشاء حسابك، إلينا</p>
+    </div>
+
+    <!-- الاسم الأول والثاني -->
+    <div class="row">
+        <input class="input-box" placeholder="الاسم الأول">
+        <input class="input-box" placeholder="الاسم الثاني">
+    </div>
+
+    <!-- الاسم الثالث واللقب -->
+    <div class="row">
+        <input class="input-box" placeholder="الاسم الثالث">
+        <input class="input-box" placeholder="اللقب">
+    </div>
+
+    <!-- رقم الهاتف -->
+    <div class="row">
+        <div class="country-select">
+            <div class="country-flag"></div>
+            <div class="country-code">+967</div>
+        </div>
+        <input class="input-box full" placeholder="رقم الموبايل">
+    </div>
+
+    <!-- ✅ حقل كلمة المرور -->
+    <div class="row">
+        <input class="input-box full" type="password" placeholder="كلمة المرور">
+    </div>
+
+    <!-- الجنس -->
+    <div class="gender-row">
+        <div class="gender-box">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="7" r="3"></circle>
+                <path d="M12 10v9M9 14h6"></path>
+            </svg>
+            ذكر
+        </div>
+
+        <div class="gender-box">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="7" r="3"></circle>
+                <path d="M12 10v7M9 17h6"></path>
+            </svg>
+            أنثى
+        </div>
+    </div>
+
+    <!-- الشروط -->
+    <div class="terms">
+        <input type="checkbox">
+        أوافق على الشروط والأحكام
+    </div>
+
+    <!-- زر إنشاء حساب -->
+    <button class="login-btn">إنشاء حساب</button>
+
+    <!-- لديك حساب؟ -->
+    <div class="have-account">
+        لديك حساب بالفعل؟ <a href="index.html">تسجيل الدخول</a>
+    </div>
+
+    <!-- الأيقونات -->
+    <div class="services">
+        <div class="service-card" onclick="location.href='chat.html'">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M5 19l1.5-3A7 7 0 1 1 19 11a7 7 0 0 1-7 7c-1.1 0-2-.2-2.7-.5L5 19z"></path>
+                </svg>
+            </div>
+            خدمة العملاء
+        </div>
+
+        <div class="service-card" onclick="location.href='locations.html'">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 21s-5-6.2-5-10a5 5 0 0 1 10 0c0 3.8-5 10-5 10z"></path>
+                    <circle cx="12" cy="11" r="2.2"></circle>
+                </svg>
+            </div>
+            نقاط الخدمة
+        </div>
+
+        <div class="service-card" onclick="location.href='call.html'">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 4l2-1 2 4-1.5 1c.5 1.1 1.3 2.1 2.3 3.1 1 .9 2 1.6 3.1 2.2l1-1.6 4 2-1 2.1c-.3.7-.9 1.2-1.7 1.4-1.4.3-3.7-.5-6.5-3.1-2.8-2.7-3.7-5-3.4-6.5.1-.8.6-1.4 1.2-1.7z"></path>
+                </svg>
+            </div>
+            الرقم المجاني
+        </div>
+    </div>
+
+</div>
+
+<!-- نافذة منبثقة واحدة لكل الرسائل -->
+<div class="modal-backdrop" id="msgModal">
+  <div class="modal-box">
+    <div class="modal-title" id="modalTitle">رسالة</div>
+    <div class="modal-text" id="modalText"></div>
+    <div class="modal-actions">
+      <button class="modal-btn" id="modalBtn">حسناً</button>
+    </div>
+  </div>
+</div>
+
+<!-- سكربت الربط مع القاعدة -->
+<script type="module" src="signup.js?v=3"></script>
+
+</body>
+</html>

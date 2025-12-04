@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>عن فاســــت كوينز</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:"Cairo", sans-serif;
+      background:#f2f3f7;
+      color:#222;
+    }
+    .app{
+      max-width:520px;
+      margin:0 auto;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* الشريط العلوي */
+    .top-bar{
+      background:#075e54;
+      color:#fff;
+      padding:10px 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 2px 6px rgba(0,0,0,0.18);
+    }
+    .back-btn{
+      width:34px;height:34px;
+      border:none;border-radius:50%;
+      background:rgba(255,255,255,0.2);
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;
+    }
+    .back-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8;}
+    .top-title{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .top-title .name{
+      font-size:0.98rem;
+      font-weight:600;
+    }
+    .top-title .sub{
+      font-size:0.78rem;
+      opacity:0.9;
+    }
+
+    main{
+      padding:14px 12px 20px;
+      flex:1;
+    }
+
+    .hero-card{
+      background:#ffffff;
+      border-radius:18px;
+      padding:14px 12px;
+      border:1px solid #e0e3ec;
+      box-shadow:0 3px 10px rgba(0,0,0,0.03);
+      margin-bottom:12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .hero-logo{
+      width:46px;height:46px;
+      border-radius:50%;
+      background:#00844f;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight:700;
+      font-size:1.2rem;
+      flex-shrink:0;
+    }
+    .hero-text h1{
+      font-size:1rem;
+      margin-bottom:3px;
+    }
+    .hero-text p{
+      font-size:0.8rem;
+      color:#555;
+    }
+
+    .section-title{
+      font-size:0.9rem;
+      font-weight:600;
+      margin:10px 2px 6px;
+      color:#333;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:16px;
+      padding:10px 10px 12px;
+      border:1px solid #e0e3ec;
+      box-shadow:0 2px 8px rgba(0,0,0,0.03);
+      font-size:0.8rem;
+      color:#444;
+      line-height:1.7;
+      margin-bottom:8px;
+    }
+
+    .features-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:8px;
+    }
+    .feature-card{
+      background:#fff;
+      border-radius:14px;
+      border:1px solid #e0e3ec;
+      padding:8px 8px 9px;
+      font-size:0.8rem;
+      box-shadow:0 2px 6px rgba(0,0,0,0.02);
+    }
+    .feature-title{
+      font-weight:600;
+      margin-bottom:3px;
+      color:#075e54;
+    }
+
+    .steps{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      margin-top:4px;
+    }
+    .step-row{
+      display:flex;
+      gap:8px;
+      align-items:flex-start;
+    }
+    .step-index{
+      width:22px;height:22px;
+      border-radius:50%;
+      background:#00844f;
+      color:#fff;
+      font-size:0.8rem;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+    }
+    .step-text{
+      font-size:0.8rem;
+      color:#444;
+    }
+
+    .badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-top:6px;
+    }
+    .badge{
+      padding:3px 8px;
+      border-radius:999px;
+      background:#e6f5ef;
+      color:#006c3c;
+      font-size:0.75rem;
+    }
+
+    .contacts-row{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+      margin-top:4px;
+      font-size:0.8rem;
+    }
+    .whatsapp{
+      font-weight:600;
+      color:#00844f;
+    }
+
+    .small-note{
+      font-size:0.72rem;
+      color:#777;
+      margin-top:6px;
+      line-height:1.6;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <!-- الشريط العلوي -->
+  <header class="top-bar">
+    <button class="back-btn" onclick="window.history.back()">
+      <svg viewBox="0 0 24 24">
+        <path d="M15 5l-7 7 7 7"></path>
+      </svg>
+    </button>
+    <div class="top-title">
+      <span class="name">فاســــت كوينز</span>
+      <span class="sub">وسيطك الرقمي للعملات والخدمات</span>
+    </div>
+    <div></div>
+  </header>
+
+  <main>
+    <!-- كرت تعريفي -->
+    <section class="hero-card">
+      <div class="hero-logo">ف</div>
+      <div class="hero-text">
+        <h1>عن فاســــت كوينز</h1>
+        <p>
+          خدمة وساطة رقمية لبيع وشراء العملات الرقمية، شحن الألعاب والاشتراكات،
+          والربط بين المحافظ المحلية والمنصّات العالمية بسرعة وأمان.
+        </p>
+      </div>
+    </section>
+
+    <!-- من نحن -->
+    <div class="section-title">من نحن؟</div>
+    <div class="card">
+      نحن فريق فاست كوينز نعمل أونلاين لتسهيل تعاملاتك الرقمية:
+      تحويل بين العملات، شحن رصيد في المنصّات العالمية، واستلام أو إرسال
+      المبالغ عبر المحافظ المحلية والحوالات، مع متابعة خطوة بخطوة عبر الواتساب.
+    </div>
+
+    <!-- ماذا نُقدّم -->
+    <div class="section-title">ماذا نُقدّم؟</div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-title">بيع وشراء عملات</div>
+        <div>
+          USDT وباقي العملات على منصّات مثل Binance, Bybit وغيرها،
+          مع توضيح السعر قبل التنفيذ.
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-title">شحن الألعاب والمنصّات</div>
+        <div>
+          شحن ألعاب (PUBG وغيرها) واشتراكات (Netflix وشاهد وغيرها)
+          حسب المتوفر في صفحة الخدمات.
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-title">تحويل بين المحافظ</div>
+        <div>
+          ربط بين المحافظ المحلية (جيب جوالي، كاش، ONE كاش…)
+          والمنصّات الرقمية بسهولة.
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-title">خدمة عملاء ومتابعة</div>
+        <div>
+          تواصل مباشر عبر الواتساب، وتأكيد لكل عملية مع إثبات تحويل أو شحن.
+        </div>
+      </div>
+    </div>
+
+    <!-- كيف تتم العملية -->
+    <div class="section-title">كيف تتم العملية؟</div>
+    <div class="card">
+      <div class="steps">
+        <div class="step-row">
+          <div class="step-index">1</div>
+          <div class="step-text">
+            تختار الخدمة من التطبيق (بيع، شراء، شحن، بطاقة...),
+            وتعبّي بياناتك بشكل صحيح.
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-index">2</div>
+          <div class="step-text">
+            يصلك تأكيد أولي بالسعر أو التفاصيل، مع طريقة الدفع المناسبة لك
+            (محافظ، حوالة، منصّة).
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-index">3</div>
+          <div class="step-text">
+            بعد استلام المبلغ أو الرصيد، يتم التنفيذ وإرسال إثبات العملية
+            عبر الواتساب، مع أي توضيحات إضافية تحتاجها.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الأمان والضمان -->
+    <div class="section-title">الأمان والثقة</div>
+    <div class="card">
+      نحرص في فاست كوينز على:
+      <div class="badges">
+        <span class="badge">توضيح السعر قبل التنفيذ</span>
+        <span class="badge">إرسال إثبات لكل عملية</span>
+        <span class="badge">تواصل مباشر عبر الواتساب</span>
+        <span class="badge">احترام خصوصية العميل</span>
+      </div>
+      <div class="small-note">
+        أنصح دائماً إنك تحفظ أرقام التواصل الرسمية وتتأكد إنك تتعامل من نفس هذه الأرقام فقط.
+      </div>
+    </div>
+
+    <!-- التواصل -->
+    <div class="section-title">التواصل وأوقات العمل</div>
+    <div class="card">
+      <div class="contacts-row">
+        <div>غالباً نكون متواجدين يومياً حسب التفرغ، مع أفضلية المساء.</div>
+        <div class="whatsapp">واتساب رسمي:</div>
+        <div class="whatsapp">+96771500883</div>
+        <div class="whatsapp">+967781400883</div>
+      </div>
+      <div class="small-note">
+        إذا كانت خدمتك غير موجودة في الصفحات الأخرى، يمكنك مراسلتنا على الواتساب
+        وشرح طلبك، وسنحاول نوفرها لك إذا ممكن.
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

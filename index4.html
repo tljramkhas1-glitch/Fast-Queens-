@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>رسائل النظام - فاست كوينز</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+    body{
+      font-family:"Cairo", sans-serif;
+      background:#f2f3f7;
+      color:#222;
+    }
+
+    .app{
+      max-width:520px;
+      margin:0 auto;
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      background:#f2f3f7;
+    }
+
+    /* الشريط العلوي */
+    .top-bar{
+      background:#00844f;
+      color:#fff;
+      padding:8px 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      font-size:0.9rem;
+    }
+    .top-left{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .back-btn{
+      width:32px;
+      height:32px;
+      border-radius:50%;
+      border:none;
+      background:rgba(255,255,255,0.12);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+    .back-btn svg{
+      width:16px;
+      height:16px;
+      fill:none;
+      stroke:#fff;
+      stroke-width:1.6;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    .top-title{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .top-title .name{
+      font-weight:600;
+      font-size:0.95rem;
+    }
+    .top-title .status{
+      font-size:0.75rem;
+      opacity:0.9;
+    }
+    .top-right{
+      font-size:0.75rem;
+      opacity:0.9;
+    }
+
+    /* شريط معلومات بسيط */
+    .info-strip{
+      font-size:0.75rem;
+      padding:6px 10px;
+      text-align:center;
+      background:#e8f5e9;
+      color:#215732;
+      border-bottom:1px solid #d6e8da;
+    }
+
+    /* منطقة الرسائل (توسيط الكروت في الشاشة) */
+    .messages-wrap{
+      flex:1;
+      padding:16px 10px 18px;
+      overflow-y:auto;
+      display:flex;
+      flex-direction:column;
+      align-items:center; /* الكرت يكون في وسط الشاشة أفقياً */
+    }
+
+    .sys-label{
+      text-align:center;
+      font-size:0.75rem;
+      color:#888;
+      margin:4px 0 8px;
+    }
+
+    .msg-row{
+      display:flex;
+      justify-content:center;   /* وسط */
+      margin:10px 0;
+      width:100%;               /* ياخذ عرض الشاة ويخلي الكرت في النص */
+    }
+
+    .bubble{
+      max-width:94%;            /* الكرت عريض وواضح */
+      padding:12px 14px 10px;
+      border-radius:18px;
+      font-size:0.9rem;
+      line-height:1.7;
+      background:#ffffff;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      border:1px solid #dce2ec;
+      position:relative;
+      word-wrap:break-word;
+      white-space:pre-wrap;
+    }
+
+    .bubble-title{
+      font-size:0.83rem;
+      font-weight:700;
+      color:#075e54;
+      margin-bottom:4px;
+    }
+    .bubble-body{
+      margin-bottom:6px;
+      color:#333;
+    }
+    .meta{
+      font-size:0.65rem;
+      color:#777;
+      text-align:left;
+      direction:ltr;
+    }
+
+    /* صندوق فارغ لو ما في رسائل */
+    .empty-box{
+      margin:40px 18px 0;
+      padding:20px 16px 18px;
+      border-radius:16px;
+      background:#ffffff;
+      border:1px dashed #cfd4dd;
+      text-align:center;
+      box-shadow:0 2px 8px rgba(0,0,0,0.03);
+    }
+    .empty-icon{
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      margin:0 auto 8px;
+      border:1px solid #d0d7e2;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#f7f8fc;
+    }
+    .empty-icon svg{
+      width:26px;
+      height:26px;
+      stroke:#60708a;
+      fill:none;
+      stroke-width:1.6;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    .empty-title{
+      font-size:0.92rem;
+      font-weight:600;
+      margin-bottom:4px;
+      color:#333;
+    }
+    .empty-text{
+      font-size:0.8rem;
+      color:#777;
+    }
+
+    /* تنبيه تحت */
+    .bottom-hint{
+      font-size:0.7rem;
+      text-align:center;
+      padding:6px 10px 10px;
+      color:#999;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- الشريط العلوي -->
+  <header class="top-bar">
+    <div class="top-left">
+      <!-- زر رجوع اختياري: يرجع للصفحه الرئيسية -->
+      <button class="back-btn" onclick="window.history.back()">
+        <svg viewBox="0 0 24 24">
+          <path d="M15 5l-7 7 7 7"></path>
+        </svg>
+      </button>
+      <div class="top-title">
+        <span class="name">رسائل النظام</span>
+        <span class="status">تنبيهات وتحديثات من فاست كوينز</span>
+      </div>
+    </div>
+    <div class="top-right">
+      فاست كوينز
+    </div>
+  </header>
+
+  <!-- شريط معلومات -->
+  <div class="info-strip">
+    هنا تظهر رسائل النظام المهمة مثل حالة الطلبات، التحديثات والتنبيهات.
+  </div>
+
+  <!-- منطقة الرسائل -->
+  <main class="messages-wrap" id="messagesWrap">
+
+    <!-- صندوق "لا توجد رسائل" -->
+    <div class="empty-box" id="emptyBox">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="4" y="5" width="16" height="14" rx="2"></rect>
+          <path d="M4 9l8 4 8-4"></path>
+        </svg>
+      </div>
+      <div class="empty-title">لا توجد رسائل نظام حالياً</div>
+      <div class="empty-text">
+        عند وصول أي تنبيه من فاست كوينز سيظهر لك هنا بشكل تلقائي.
+      </div>
+    </div>
+
+  </main>
+
+  <div class="bottom-hint">
+    هذه الصفحة للعرض فقط، لا يمكن الرد أو الإرسال من هنا.  
+    جميع الرسائل تُرسل من نظام فاست كوينز تلقائياً.
+  </div>
+
+</div>
+
+<!-- 🔥 سكربت جلب رسائل النظام من Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import {
+    getDatabase,
+    ref,
+    onValue,
+    query,
+    orderByChild
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+  // نفس إعدادات مشروعك
+  const firebaseConfig = {
+    apiKey: "AIzaSyChQZ5_9wKz73-fONcTmipi54HUajwczkY",
+    authDomain: "fast-queens.firebaseapp.com",
+    projectId: "fast-queens",
+    storageBucket: "fast-queens.firebasestorage.app",
+    messagingSenderId: "651828148450",
+    appId: "1:651828148450:web:333947765bdd2d1e10c6bb",
+    measurementId: "G-L8X6CDY98L",
+    databaseURL: "https://fast-queens-default-rtdb.firebaseio.com"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db  = getDatabase(app);
+
+  const messagesWrap = document.getElementById("messagesWrap");
+  const emptyBox     = document.getElementById("emptyBox");
+
+  const ROOT_PATH = "systemMessages"; // نفس مسار الإرسال الجماعي
+
+  function formatTime(ts){
+    if(!ts) return "";
+    const d = new Date(ts);
+    let h = d.getHours();
+    let m = d.getMinutes();
+    if(m < 10) m = "0" + m;
+    return h + ":" + m;
+  }
+
+  function renderMessages(data){
+    // إزالة أي رسائل قديمة مع إبقاء emptyBox مبدئياً
+    const children = Array.from(messagesWrap.children);
+    children.forEach(ch => {
+      if(ch !== emptyBox){
+        messagesWrap.removeChild(ch);
+      }
+    });
+
+    if(!data){
+      emptyBox.style.display = "block";
+      return;
+    }
+
+    const keys = Object.keys(data);
+    if(keys.length === 0){
+      emptyBox.style.display = "block";
+      return;
+    }
+
+    // في رسائل → نخفي صندوق "لا توجد رسائل"
+    emptyBox.style.display = "none";
+
+    // ترتيب الرسائل من الأحدث للأقدم حسب createdAt
+    keys.sort((a,b) => {
+      const A = data[a].createdAt || 0;
+      const B = data[b].createdAt || 0;
+      return B - A; // الأحدث أولاً
+    });
+
+    keys.forEach(id => {
+      const msg = data[id] || {};
+      const title = msg.title || "رسالة من النظام";
+      const body  = msg.body  || "";
+      const time  = formatTime(msg.createdAt);
+
+      const row   = document.createElement("div");
+      row.className = "msg-row";
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+
+      const tEl = document.createElement("div");
+      tEl.className = "bubble-title";
+      tEl.textContent = title;
+
+      const bEl = document.createElement("div");
+      bEl.className = "bubble-body";
+      bEl.textContent = body;
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = time;
+
+      bubble.appendChild(tEl);
+      bubble.appendChild(bEl);
+      bubble.appendChild(meta);
+      row.appendChild(bubble);
+      messagesWrap.appendChild(row);
+    });
+  }
+
+  // نسمع التغييرات في systemMessages مباشرة
+  const msgsRef = query(ref(db, ROOT_PATH), orderByChild("createdAt"));
+  onValue(msgsRef, (snap) => {
+    if(snap.exists()){
+      renderMessages(snap.val());
+    }else{
+      renderMessages(null);
+    }
+  }, (err) => {
+    console.error("خطأ في قراءة رسائل النظام:", err);
+    // لو في خطأ، نرجع نظهر صندوق "لا توجد رسائل"
+    renderMessages(null);
+  });
+</script>
+
+</body>
+</html>

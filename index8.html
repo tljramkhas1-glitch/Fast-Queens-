@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الألعاب المدعومة - فاست كوينز</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0; padding:0; box-sizing:border-box;}
+    body{
+      font-family:"Cairo", sans-serif;
+      background:#f2f3f7;
+      color:#222;
+    }
+
+    .app{
+      max-width:520px;
+      margin:0 auto;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      background:#f2f3f7;
+    }
+
+    /* الشريط العلوي */
+    .top-bar{
+      background:#075e54;
+      color:#fff;
+      padding:8px 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      font-size:0.9rem;
+    }
+    .top-left{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .back-btn{
+      width:32px;
+      height:32px;
+      border-radius:50%;
+      border:none;
+      background:rgba(255,255,255,0.12);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+    .back-btn svg{
+      width:16px;
+      height:16px;
+      fill:none;
+      stroke:#fff;
+      stroke-width:1.6;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+
+    .top-title .name{
+      font-weight:600;
+      font-size:0.95rem;
+    }
+    .top-title .status{
+      font-size:0.75rem;
+      opacity:0.9;
+    }
+
+    .content{
+      padding:10px 12px 16px;
+      flex:1;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:3px 8px;
+      border-radius:999px;
+      font-size:0.72rem;
+      background:#e6f5ef;
+      color:#006c3c;
+      margin-bottom:10px;
+      border:1px solid #cfeede;
+    }
+
+    /* البطاقات */
+    .games-wrap{
+      background:#ffffff;
+      border-radius:16px;
+      padding:10px 10px 6px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.03);
+      border:1px solid #e0e3ec;
+      max-height:calc(100vh - 160px);
+      overflow-y:auto;
+    }
+
+    .game-card{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:6px;
+      border-radius:10px;
+      border:1px solid #e3e5ef;
+      background:#fbfbff;
+      margin-bottom:6px;
+    }
+
+    .game-logo{
+      width:40px;
+      height:40px;
+      border-radius:12px;
+      overflow:hidden;
+      background:#dde3f7;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+    }
+
+    .game-logo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .fallback{
+      font-size:0.85rem;
+      font-weight:700;
+      color:#243b60;
+    }
+
+    .game-text{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .game-name{
+      font-size:0.85rem;
+      font-weight:600;
+    }
+    .game-meta{
+      font-size:0.72rem;
+      color:#777;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- شريط علوي -->
+  <header class="top-bar">
+    <div class="top-left">
+      <button class="back-btn" onclick="window.history.back()">
+        <svg viewBox="0 0 24 24">
+          <path d="M15 5l-7 7 7 7"></path>
+        </svg>
+      </button>
+      <div class="top-title">
+        <span class="name">الألعاب المدعومة</span>
+        <span class="status">يمكن شحن وشراء جميع الألعاب التالية</span>
+      </div>
+    </div>
+    <div class="top-right">فاست كوينز</div>
+  </header>
+
+  <main class="content">
+    <div class="badge">أكثر من 30 لعبة وخدمة شحن مدعومة</div>
+
+    <div class="games-wrap">
+
+      <!-- 30 لعبة -->
+      <!-- كل شعار ضع صورته داخل مجلد logos -->
+
+      <!-- 1 PUBG -->
+      <div class="game-card">
+        <div class="game-logo">
+          <img src="logos/pubg.png" onerror="this.remove(); this.parentElement.innerHTML='<div class=fallback>PUBG</div>';">
+        </div>
+        <div class="game-text">
+          <div class="game-name">PUBG Mobile</div>
+          <div class="game-meta">شحن UC – شراء بطاقات</div>
+        </div>
+      </div>
+
+      <!-- 2 Free Fire -->
+      <div class="game-card">
+        <div class="game-logo">
+          <img src="logos/freefire.png" onerror="this.remove(); this.parentElement.innerHTML='<div class=fallback>FF</div>';">
+        </div>
+        <div class="game-text">
+          <div class="game-name">Free Fire</div>
+          <div class="game-meta">شحن ألماس Free Fire</div>
+        </div>
+      </div>
+
+      <!-- 3 COD -->
+      <div class="game-card">
+        <div class="game-logo">
+          <img src="logos/codm.png" onerror="this.remove(); this.parentElement.innerHTML='<div class=fallback>COD</div>';">
+        </div>
+        <div class="game-text">
+          <div class="game-name">Call of Duty Mobile</div>
+          <div class="game-meta">شحن CP – بطاقات</div>
+        </div>
+      </div>
+
+      <!-- 4 Fortnite -->
+      <div class="game-card">
+        <div class="game-logo">
+          <img src="logos/fortnite.png" onerror="this.remove(); this.parentElement.innerHTML='<div class=fallback>FN</div>';">
+        </div>
+        <div class="game-text">
+          <div class="game-name">Fortnite</div>
+          <div class="game-meta">شحن V-Bucks</div>
+        </div>
+      </div>
+
+      <!-- 5 Clash of Clans -->
+      <div class="game-card">
+        <div class="game-logo">
+          <img src="logos/coc.png" onerror="this.remove(); this.parentElement.innerHTML='<div class=fallback>COC</div>';">
+        </div>
+        <div class="game-text">
+          <div class="game-name">Clash of Clans</div>
+          <div class="game-meta">شراء جواهر – Gold Pass</div>
+        </div>
+      </div>
+
+      <!-- 6 Clash Royale -->
+      <div class="game-card">
+        <div class="game-logo">
+          <img src="logos/clashroyale.png" onerror="this.remove(); this.parentElement.innerHTML='<div class=fallback>CR</div>';">
+        </div>
+        <div class="game-text">
+          <div class="game-name">Clash Royale</div>
+          <div class="game-meta">بطاقات – شحن جواهر</div>
+        </div>
+      </div>
+
+      <!-- 7 Mobile Legends -->
+      <div class="game-card">
+        <div class="game-logo">
+          <img src="logos/mlbb.png" onerror="this.remove(); this.parentElement.innerHTML='<div class=fallback>ML</div>';">
+        </div>
+        <div class="game-text">
+          <div class="game-name">Mobile Legends</div>
+          <div class="game-meta">Diamonds – Weekly Pass</div>
+        </div>
+      </div>
+
+      <!-- 8 League of Legends -->
+      <div class="game-card">
+        <div class="game-logo">
+          <img src="logos/lol.png" onerror="this.remove(); this.parentElement.innerHTML='<div class=fallback>LOL</div>';">
+        </div>
+        <div class="game-text">
+          <div class="game-name">League of Legends</div>
+          <div class="game-meta">شحن RP</div>
+        </div>
+      </div>
+
+      <!-- 9 Valorant -->
+      <div class="game-card">
+        <div class="game-logo">
+          <img src="logos/valorant.png" onerror="this.remove(); this.parentElement.innerHTML='<div class=fallback>VA</div>';">
+        </div>
+        <div class="game-text">
+          <div class="game-name">Valorant</div>
+          <div class="game-meta">شراء VP – بطاقات</div>
+        </div>
+      </div>
+
+      <!-- 10 EA FC / FIFA -->
+      <div class="game-card">
+        <div class="game-logo">
+          <img src="logos/fifa.png" onerror="this.remove(); this.parentElement.innerHTML='<div class=fallback>FC</div>';">
+        </div>
+        <div class="game-text">
+          <div class="game-name">EA FC (FIFA سابقاً)</div>
+          <div class="game-meta">شراء نقاط FIFA Coins</div>
+        </div>
+      </div>
+
+      <!-- 11 Roblox -->
+      <div class="game-card">
+        <div class="game-logo">
+          <img src="logos/roblox.png" onerror="this.remove(); this.parentElement.innerHTML='<div class=fallback>RB</div>';">
+        </div>
+        <div class="game-text">
+          <div class="game-name">Roblox</div>
+          <div class="game-meta">شحن Robux</div>
+        </div>
+      </div>
+
+      <!-- 12 Steam -->
+      <div class="game-card">
+        <div class="game-logo">
+          <img src="logos/steam.png" onerror="this.remove(); this.parentElement.innerHTML='<div class=fallback>ST</div>';">
+        </div>
+        <div class="game-text">
+          <div class="game-name">Steam</div>
+          <div class="game-meta">بطاقات Steam – شحن ألعاب</div>
+        </div>
+      </div>
+
+      <!-- 13 PlayStation -->
+      <div class="game-card">
+        <div class="game-logo">
+          <img src="logos/ps.png" onerror="this.remove(); this.parentElement.innerHTML='<div class=fallback>PS</div>';">
+        </div>
+        <div class="game-text">
+          <div class="game-name">PlayStation</div>
+          <div class="game-meta">بطاقات – شحن رصيد</div>
+        </div>
+      </div>
+
+      <!-- 14 Xbox -->
+      <div class="game-card">
+        <div class="game-logo">
+          <img src="logos/xbox.png" onerror="this.remove(); this.parentElement.innerHTML='<div class=fallback>XB</div>';">
+        </div>
+        <div class="game-text">
+          <div class="game-name">Xbox</div>
+          <div class="game-meta">بطاقات – Game Pass</div>
+        </div>
+      </div>
+
+      <!-- 15 Nintendo -->
+      <div class="game-card">
+        <div class="game-logo">
+          <img src="logos/nintendo.png" onerror="this.remove(); this.parentElement.innerHTML='<div class=fallback>NT</div>';">
+        </div>
+        <div class="game-text">
+          <div class="game-name">Nintendo eShop</div>
+          <div class="game-meta">بطاقات – شحن ألعاب</div>
+        </div>
+      </div>
+
+      <!-- باقي الألعاب (من 16 إلى 30) -->
+      <div class="game-card"><div class="game-logo"><div class="fallback">AP</div></div><div class="game-text"><div class="game-name">Apex Legends</div><div class="game-meta">Apex Coins</div></div></div>
+
+      <div class="game-card"><div class="game-logo"><div class="fallback">GT</div></div><div class="game-text"><div class="game-name">GTA Online</div><div class="game-meta">Shark Cards</div></div></div>
+
+      <div class="game-card"><div class="game-logo"><div class="fallback">RL</div></div><div class="game-text"><div class="game-name">Rocket League</div><div class="game-meta">Credits – Packs</div></div></div>
+
+      <div class="game-card"><div class="game-logo"><div class="fallback">CS</div></div><div class="game-text"><div class="game-name">CS:GO</div><div class="game-meta">Prime / Skins</div></div></div>
+
+      <div class="game-card"><div class="game-logo"><div class="fallback">WR</div></div><div class="game-text"><div class="game-name">Wild Rift</div><div class="game-meta">Wild Cores</div></div></div>
+
+      <div class="game-card"><div class="game-logo"><div class="fallback">BG</div></div><div class="game-text"><div class="game-name">BGMI</div><div class="game-meta">UC – بطاقات</div></div></div>
+
+      <div class="game-card"><div class="game-logo"><div class="fallback">OT</div></div><div class="game-text"><div class="game-name">Overwatch</div><div class="game-meta">Coins – بطاقات</div></div></div>
+
+      <div class="game-card"><div class="game-logo"><div class="fallback">MI</div></div><div class="game-text"><div class="game-name">Minecraft</div><div class="game-meta">بطاقات – شحن رصيد</div></div></div>
+
+      <div class="game-card"><div class="game-logo"><div class="fallback">LO</div></div><div class="game-text"><div class="game-name">Lords Mobile</div><div class="game-meta">Diamonds – Packs</div></div></div>
+
+      <div class="game-card"><div class="game-logo"><div class="fallback">RG</div></div><div class="game-text"><div class="game-name">Ragnarok</div><div class="game-meta">Zeny – بطاقات</div></div></div>
+
+      <div class="game-card"><div class="game-logo"><div class="fallback">SA</div></div><div class="game-text"><div class="game-name">Standoff 2</div><div class="game-meta">Gold – Packs</div></div></div>
+
+      <div class="game-card"><div class="game-logo"><div class="fallback">MR</div></div><div class="game-text"><div class="game-name">Marvel Snap</div><div class="game-meta">Gold – شحن</div></div></div>
+
+      <div class="game-card"><div class="game-logo"><div class="fallback">PO</div></div><div class="game-text"><div class="game-name">Pokémon Unite</div><div class="game-meta">Aeos Gems</div></div></div>
+
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>إنشاء بطاقة إلكترونية - فاست كوينز</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:"Cairo", sans-serif;
+      background:#eef1f5;
+      color:#222;
+    }
+
+    .app{
+      max-width:520px;
+      margin:0 auto;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* الشريط العلوي */
+    .top-bar{
+      background:#075e54;
+      color:#fff;
+      padding:12px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 2px 6px rgba(0,0,0,0.15);
+    }
+    .back-btn{
+      width:36px;height:36px;
+      border:none;border-radius:50%;
+      background:rgba(255,255,255,0.2);
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;
+    }
+    .back-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;}
+    .title{
+      font-size:1.05rem;
+      font-weight:700;
+    }
+
+    main{padding:16px;}
+
+    /* سلايدر البطاقات (صورتين فقط) */
+    .slider-wrapper{
+      border-radius:18px;
+      overflow:hidden;
+      margin-bottom:10px;
+      background:#dfe3ea;
+    }
+    .slider-track{
+      display:flex;
+      overflow-x:auto;
+      scroll-snap-type:x mandatory;
+      scroll-behavior:smooth;
+      -webkit-overflow-scrolling:touch;
+    }
+    .slider-track::-webkit-scrollbar{
+      display:none;
+    }
+    .card-slide{
+      min-width:100%;
+      scroll-snap-align:center;
+      position:relative;
+    }
+    .card-slide img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+      display:block;
+    }
+    .card-slide::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      border:2px solid transparent;
+      border-radius:18px;
+      pointer-events:none;
+      transition:.2s;
+    }
+    .card-slide.active::after{
+      border-color:#00844f;
+      box-shadow:0 0 0 2px rgba(0,132,79,0.25);
+    }
+
+    .slider-dots{
+      display:flex;
+      justify-content:center;
+      gap:6px;
+      margin-top:6px;
+      margin-bottom:10px;
+    }
+    .slider-dots .dot{
+      width:7px;height:7px;
+      border-radius:50%;
+      background:#c4c7d3;
+      transition:.2s;
+    }
+    .slider-dots .dot.active{
+      background:#00844f;
+      transform:scale(1.15);
+    }
+
+    .hint-top{
+      font-size:0.78rem;
+      color:#555;
+      margin-bottom:8px;
+    }
+
+    /* فورم البيانات */
+    .form-card{
+      background:#fff;
+      border-radius:18px;
+      padding:16px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.05);
+      border:1px solid #e3e5ee;
+    }
+
+    .field{margin-bottom:14px;}
+    label{
+      display:block;
+      font-size:0.85rem;
+      margin-bottom:4px;
+      font-weight:600;
+    }
+    input, select, textarea{
+      width:100%;
+      border:1px solid #cfd5df;
+      border-radius:12px;
+      padding:10px;
+      font-size:0.9rem;
+      font-family:"Cairo";
+      background:#fafbff;
+      transition:.15s;
+    }
+    input:focus,textarea:focus,select:focus{
+      border-color:#00844f;
+      box-shadow:0 0 0 2px rgba(0,132,79,0.1);
+      outline:none;
+    }
+    textarea{resize:none;min-height:70px;}
+
+    /* العمولة */
+    .fee-box{
+      margin-top:10px;
+      background:#fff7e6;
+      border:1px solid #ffd79c;
+      padding:10px 12px;
+      border-radius:14px;
+      color:#a06300;
+      font-size:0.85rem;
+      font-weight:600;
+      line-height:1.7;
+    }
+
+    /* الزر */
+    .submit-btn{
+      width:100%;
+      background:#00844f;
+      border:none;
+      font-size:1rem;
+      margin-top:16px;
+      padding:12px 0;
+      border-radius:999px;
+      color:#fff;
+      font-weight:700;
+      box-shadow:0 4px 12px rgba(0,132,79,0.3);
+      cursor:pointer;
+      transition:.2s;
+    }
+    .submit-btn:hover{background:#046d42;}
+
+    /* Toast */
+    .toast{
+      position:fixed;
+      bottom:14px;left:0;right:0;
+      margin:auto;
+      max-width:320px;
+      background:#333;
+      color:#fff;
+      padding:10px 14px;
+      border-radius:999px;
+      text-align:center;
+      opacity:0;
+      transform:translateY(10px);
+      transition:.25s;
+      z-index:50;
+      font-size:0.8rem;
+    }
+    .toast.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* نافذة منبثقة بعد إنشاء البطاقة */
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.35);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:60;
+    }
+    .modal-backdrop.show{
+      display:flex;
+    }
+    .modal{
+      width:100%;
+      max-width:420px;
+      background:#ffffff;
+      border-radius:18px;
+      padding:14px 16px 12px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.35);
+    }
+    .modal-title{
+      font-size:0.95rem;
+      font-weight:700;
+      margin-bottom:4px;
+      color:#333;
+    }
+    .modal-text{
+      font-size:0.8rem;
+      color:#444;
+      margin-bottom:6px;
+      white-space:pre-wrap;
+    }
+    .modal-ref{
+      font-size:0.9rem;
+      font-weight:700;
+      text-align:center;
+      margin:6px 0;
+      padding:6px 8px;
+      border-radius:10px;
+      background:#f5f7ff;
+      border:1px solid #d9dffa;
+      color:#222;
+    }
+    .modal-note{
+      font-size:0.78rem;
+      color:#555;
+      margin-bottom:8px;
+      white-space:pre-wrap;
+    }
+    .modal-btns{
+      display:flex;
+      gap:8px;
+      margin-top:4px;
+    }
+    .modal-btn{
+      flex:1;
+      border-radius:999px;
+      border:none;
+      padding:8px 0;
+      font-size:0.85rem;
+      cursor:pointer;
+    }
+    .modal-btn.primary{
+      background:#00844f;
+      color:#fff;
+    }
+    .modal-btn.secondary{
+      background:#f1f1f4;
+      color:#333;
+    }
+    .wa-link{
+      color:#00844f;
+      font-weight:600;
+      text-decoration:none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="top-bar">
+    <button class="back-btn" onclick="window.history.back()">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="title">إنشاء بطاقة إلكترونية</div>
+    <div></div>
+  </header>
+
+  <main>
+
+    <div class="hint-top">
+      اسحب يمين / يسار لاختيار شكل البطاقة (الموقع يدعم بطاقتين فقط، غيّر روابط الصور في الكود).
+    </div>
+
+    <!-- سلايدر فيه صورتين فقط -->
+    <div class="slider-wrapper">
+      <div class="slider-track" id="sliderTrack">
+        <!-- البطاقة 1 -->
+        <div class="card-slide active" data-card="1">
+          <img src="البطاقة1.png" alt="بطاقة 1">
+        </div>
+        <!-- البطاقة 2 -->
+        <div class="card-slide" data-card="2">
+          <img src="البطاقة.png" alt="بطاقة 2">
+        </div>
+      </div>
+    </div>
+
+    <!-- نقاط تحت السلايدر -->
+    <div class="slider-dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+    </div>
+
+    <!-- نخزن أي بطاقة مختارة (١ أو ٢) للربط مع القاعدة -->
+    <input type="hidden" id="cardTemplate" value="1">
+
+    <div class="form-card">
+      <form id="cardForm">
+
+        <div class="field">
+          <label>اسم العميل</label>
+          <input type="text" id="name" placeholder="أدخل اسم العميل">
+        </div>
+
+        <div class="field">
+          <label>رقم الهاتف</label>
+          <input type="tel" id="phone" placeholder="+967XXXXXXXXX">
+        </div>
+
+        <div class="field">
+          <label>نوع البطاقة</label>
+          <select id="type">
+            <option value="">اختر نوع البطاقة</option>
+            <option value="basic">بطاقة أساسية</option>
+            <option value="vip">بطاقة مميّزة</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>الرصيد / القيمة</label>
+          <input type="number" id="balance" placeholder="مثال: 50 أو 100">
+        </div>
+
+        <div class="field">
+          <label>ملاحظات إضافية</label>
+          <textarea id="note" placeholder="اكتب التفاصيل الإضافية..."></textarea>
+        </div>
+
+        <div class="fee-box">
+          🔔 <strong>تنبيه مهم:</strong><br>
+          عمولة إنشاء البطاقة الإلكترونية هي<br>
+          <strong>11 دولار ثابتة</strong><br>
+          وتُضاف فوق قيمة الرصيد المطلوب.
+        </div>
+
+        <button class="submit-btn" type="submit">إنشاء البطاقة الآن</button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="toast">تم حفظ بيانات البطاقة ✅</div>
+
+<!-- نافذة واتساب / نسخ الرقم -->
+<div class="modal-backdrop" id="cardModal">
+  <div class="modal">
+    <div class="modal-title">تم تسجيل طلب البطاقة</div>
+    <div class="modal-text" id="modalText">
+      تم إنشاء طلب بطاقة إلكترونية. هذا هو رقمك المرجعي:
+    </div>
+    <div class="modal-ref" id="modalRef">CTXXXXXXXXX</div>
+    <div class="modal-note" id="modalNote">
+      يرجى نسخ هذا الرقم وإرساله إلى واتساب فاست كوينز لإكمال إنشاء البطاقة.
+    </div>
+    <div class="modal-btns">
+      <button type="button" class="modal-btn primary" id="btnOpenWhats">إرسال عبر واتساب</button>
+      <button type="button" class="modal-btn secondary" id="btnCopyRef">نسخ الرقم</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🔥 سكربت: سلايدر + ربط Firebase + منع تكرار الطلب + نافذة واتساب -->
+<script type="module">
+  // ====== جزء السلايدر ======
+  const sliderTrack = document.getElementById('sliderTrack');
+  const slides = document.querySelectorAll('.card-slide');
+  const dots = document.querySelectorAll('.slider-dots .dot');
+  const cardTemplateInput = document.getElementById('cardTemplate');
+  const form = document.getElementById('cardForm');
+  const toast = document.getElementById('toast');
+  const submitBtn = document.querySelector('.submit-btn');
+
+  // عناصر النافذة المنبثقة
+  const cardModal   = document.getElementById('cardModal');
+  const modalRefEl  = document.getElementById('modalRef');
+  const modalNoteEl = document.getElementById('modalNote');
+  const btnOpenWhats= document.getElementById('btnOpenWhats');
+  const btnCopyRef  = document.getElementById('btnCopyRef');
+
+  let lastRefCode = null;
+  let lastWaLink  = null;
+
+  function updateActiveByScroll(){
+    const index = Math.round(sliderTrack.scrollLeft / sliderTrack.clientWidth);
+    slides.forEach((s,i)=>s.classList.toggle('active', i===index));
+    dots.forEach((d,i)=>d.classList.toggle('active', i===index));
+    cardTemplateInput.value = index+1; // 1 أو 2
+  }
+
+  sliderTrack.addEventListener('scroll', ()=>{
+    clearTimeout(sliderTrack._t);
+    sliderTrack._t = setTimeout(updateActiveByScroll, 80);
+  });
+
+  slides.forEach((slide, idx)=>{
+    slide.addEventListener('click', ()=>{
+      sliderTrack.scrollTo({
+        left: idx * sliderTrack.clientWidth,
+        behavior: 'smooth'
+      });
+      slides.forEach((s,i)=>s.classList.toggle('active', i===idx));
+      dots.forEach((d,i)=>d.classList.toggle('active', i===idx));
+      cardTemplateInput.value = idx+1;
+    });
+  });
+
+  function showToast(text){
+    toast.textContent = text;
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'), 2600);
+  }
+
+  // ====== ربط Firebase ======
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import {
+    getDatabase,
+    ref as dbRef,
+    push,
+    serverTimestamp,
+    query,
+    orderByChild,
+    equalTo,
+    get
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyChQZ5_9wKz73-fONcTmipi54HUajwczkY",
+    authDomain: "fast-queens.firebaseapp.com",
+    projectId: "fast-queens",
+    storageBucket: "fast-queens.firebasestorage.app",
+    messagingSenderId: "651828148450",
+    appId: "1:651828148450:web:333947765bdd2d1e10c6bb",
+    measurementId: "G-L8X6CDY98L",
+    databaseURL: "https://fast-queens-default-rtdb.firebaseio.com"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db  = getDatabase(app);
+
+  // مفاتيح التخزين المحلي لقفل الطلبات
+  const STORAGE_REF_KEY   = "fq_card_lastRef";
+  const STORAGE_PHONE_KEY = "fq_card_lastPhone";
+
+  // توليد رقم مرجعي للبطاقة CT + 9 أرقام
+  function generateCardRef(){
+    const num = Math.floor(100000000 + Math.random() * 900000000);
+    return "CT" + num;
+  }
+
+  // فحص بالهاتف في القاعدة: هل له طلب بطاقة معلق؟
+  async function hasPendingCardByPhone(phone){
+    if(!phone) return false;
+    const q = query(
+      dbRef(db, "cardRequests"),
+      orderByChild("phone"),
+      equalTo(phone)
+    );
+    const snap = await get(q);
+    if(!snap.exists()) return false;
+    const data = snap.val();
+    return Object.values(data).some(o => o && o.status === "pending");
+  }
+
+  // فحص الرقم المرجعي المخزّن في المتصفح نفسه
+  async function blockIfPendingByStorage(){
+    const storedRef   = localStorage.getItem(STORAGE_REF_KEY);
+    const storedPhone = localStorage.getItem(STORAGE_PHONE_KEY);
+
+    if(!storedRef || !storedPhone){
+      return false;
+    }
+
+    const q = query(
+      dbRef(db, "cardRequests"),
+      orderByChild("refCode"),
+      equalTo(storedRef)
+    );
+    try{
+      const snap = await get(q);
+      if(!snap.exists()){
+        localStorage.removeItem(STORAGE_REF_KEY);
+        localStorage.removeItem(STORAGE_PHONE_KEY);
+        return false;
+      }
+      const data = snap.val();
+      const first = Object.values(data)[0];
+      if(first && first.status === "pending"){
+        showToast("لديك طلب بطاقة قيد المعالجة برقم: " + storedRef);
+        return true;
+      }else{
+        localStorage.removeItem(STORAGE_REF_KEY);
+        localStorage.removeItem(STORAGE_PHONE_KEY);
+        return false;
+      }
+    }catch(err){
+      console.error("خطأ في فحص الطلب المخزن:", err);
+      return false;
+    }
+  }
+
+  // قفل الزر عند فتح الصفحة لو في طلب سابق pending
+  (async function initLockOnLoad(){
+    const locked = await blockIfPendingByStorage();
+    if(locked){
+      submitBtn.disabled = true;
+      submitBtn.textContent = "لديك طلب بطاقة قيد المعالجة";
+    }
+  })();
+
+  // إرسال الفورم إلى القاعدة
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+
+    const blocked = await blockIfPendingByStorage();
+    if(blocked){
+      submitBtn.disabled = true;
+      submitBtn.textContent = "لديك طلب بطاقة قيد المعالجة";
+      return;
+    }
+
+    const cardTemplate = cardTemplateInput.value;
+    const name   = document.getElementById('name').value.trim();
+    const phone  = document.getElementById('phone').value.trim();
+    const type   = document.getElementById('type').value;
+    const balance= document.getElementById('balance').value.trim();
+    const note   = document.getElementById('note').value.trim();
+
+    if(!name || !phone || !type || !balance){
+      showToast("رجاءً أكمل البيانات الأساسية للبطاقة.");
+      return;
+    }
+
+    try{
+      const hasPending = await hasPendingCardByPhone(phone);
+      if(hasPending){
+        showToast("لديك طلب بطاقة إلكترونية قيد المعالجة بهذا الرقم.");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "لديك طلب بطاقة قيد المعالجة";
+        return;
+      }
+    }catch(err){
+      console.error("خطأ أثناء فحص الطلبات المعلقة للبطاقة:", err);
+    }
+
+    const refCode = generateCardRef();
+
+    const data = {
+      cardTemplate,
+      name,
+      phone,
+      type,
+      balance: parseFloat(balance),
+      note,
+      refCode,
+      status: "pending",
+      createdAt: serverTimestamp()
+    };
+
+    try{
+      await push(dbRef(db, "cardRequests"), data);
+
+      localStorage.setItem(STORAGE_REF_KEY, refCode);
+      localStorage.setItem(STORAGE_PHONE_KEY, phone);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "تم إرسال طلب البطاقة";
+
+      lastRefCode = refCode;
+      const waText = encodeURIComponent(
+        "السلام عليكم، أود إنشاء بطاقة إلكترونية.\n" +
+        "الرقم المرجعي لطلب البطاقة: " + refCode
+      );
+      lastWaLink = "https://wa.me/967781400883?text=" + waText;
+
+      modalRefEl.textContent = "« " + refCode + " »";
+      modalNoteEl.textContent =
+        "يرجى نسخ هذا الرقم وإرساله إلى واتساب فاست كوينز على الرقم:\n" +
+        "+967 781400883 لإكمال إنشاء البطاقة.";
+      cardModal.classList.add('show');
+
+      showToast("تم تسجيل طلب البطاقة برقم مرجعي: " + refCode);
+
+    }catch(err){
+      console.error("خطأ في حفظ طلب البطاقة:", err);
+      showToast("حدث خطأ أثناء حفظ الطلب. حاول مرة أخرى.");
+    }
+  });
+
+  // أزرار النافذة
+  btnOpenWhats.addEventListener('click', ()=>{
+    if(lastWaLink){
+      window.open(lastWaLink, '_blank');
+    }
+  });
+
+  btnCopyRef.addEventListener('click', async ()=>{
+    if(!lastRefCode) return;
+    try{
+      await navigator.clipboard.writeText(lastRefCode);
+      showToast("تم نسخ الرقم المرجعي: " + lastRefCode);
+    }catch{
+      showToast("انسخ الرقم يدوياً: " + lastRefCode);
+    }
+  });
+
+  // إغلاق النافذة عند الضغط خارجها
+  cardModal.addEventListener('click', (e)=>{
+    if(e.target === cardModal){
+      cardModal.classList.remove('show');
+    }
+  });
+</script>
+
+</body>
+</html>

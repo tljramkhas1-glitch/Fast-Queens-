@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>المنصات المدعومة - فاست كوينز</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+    body{
+      font-family:"Cairo", sans-serif;
+      background:#f2f3f7;
+      color:#222;
+    }
+
+    .app{
+      max-width:520px;
+      margin:0 auto;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      background:#f2f3f7;
+    }
+
+    /* الشريط العلوي */
+    .top-bar{
+      background:#075e54;
+      color:#fff;
+      padding:8px 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      font-size:0.9rem;
+    }
+    .top-left{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .back-btn{
+      width:32px;
+      height:32px;
+      border-radius:50%;
+      border:none;
+      background:rgba(255,255,255,0.12);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+    .back-btn svg{
+      width:16px;
+      height:16px;
+      fill:none;
+      stroke:#fff;
+      stroke-width:1.6;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    .top-title{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .top-title .name{
+      font-weight:600;
+      font-size:0.95rem;
+    }
+    .top-title .status{
+      font-size:0.75rem;
+      opacity:0.9;
+    }
+    .top-right{
+      font-size:0.75rem;
+      opacity:0.9;
+    }
+
+    .content{
+      padding:10px 12px 16px;
+      flex:1;
+    }
+
+    .page-title{
+      font-size:1rem;
+      font-weight:600;
+      margin-bottom:4px;
+    }
+    .page-sub{
+      font-size:0.78rem;
+      color:#666;
+      margin-bottom:10px;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:3px 8px;
+      border-radius:999px;
+      font-size:0.72rem;
+      background:#e6f5ef;
+      color:#006c3c;
+      margin-bottom:10px;
+      border:1px solid #cfeede;
+    }
+
+    .platforms-wrap{
+      background:#ffffff;
+      border-radius:16px;
+      padding:10px 10px 6px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.03);
+      border:1px solid #e0e3ec;
+      max-height:calc(100vh - 160px);
+      overflow-y:auto;
+    }
+
+    .platform-section-title{
+      font-size:0.85rem;
+      font-weight:600;
+      margin:2px 0 6px;
+      color:#333;
+    }
+
+    .platform-list{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    .platform-card{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 6px;
+      border-radius:10px;
+      border:1px solid #e3e5ef;
+      background:#fbfbff;
+    }
+
+    .logo-wrap{
+      width:34px;
+      height:34px;
+      border-radius:10px;
+      overflow:hidden;
+      background:#dde3f7;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+    }
+    .logo-wrap img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    /* في حال ما ركّبت صورة، نعرض حرفين */
+    .logo-fallback{
+      font-size:0.8rem;
+      font-weight:700;
+      color:#243b60;
+    }
+
+    .plat-text{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .plat-name{
+      font-size:0.83rem;
+      font-weight:600;
+      color:#222;
+    }
+    .plat-meta{
+      font-size:0.72rem;
+      color:#777;
+    }
+
+    .note{
+      margin-top:8px;
+      font-size:0.74rem;
+      color:#555;
+    }
+    .note span{
+      color:#00844f;
+      font-weight:600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- الشريط العلوي -->
+  <header class="top-bar">
+    <div class="top-left">
+      <button class="back-btn" onclick="window.history.back()">
+        <svg viewBox="0 0 24 24">
+          <path d="M15 5l-7 7 7 7"></path>
+        </svg>
+      </button>
+      <div class="top-title">
+        <span class="name">المنصات المدعومة</span>
+        <span class="status">عرض لأهم المنصات التي ندعمها عبر الشبكات</span>
+      </div>
+    </div>
+    <div class="top-right">
+      فاست كوينز
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="page-title">المنصات التي ندعمها</div>
+    <div class="page-sub">
+      عمليات البيع والشراء تتم عبر الشبكات (مثل USDT / العملات المستقرة) وليس كفرع رسمي للمنصة.
+    </div>
+
+    <div class="badge">أكثر من 50 منصة تداول ومحفظة وخدمة يتم التعامل معها عبر فاســــــت كوينز</div>
+
+    <section class="platforms-wrap">
+
+      <div class="platform-section-title">منصات تداول عالمية</div>
+      <div class="platform-list">
+
+        <!-- مثال: ضع شعار كل منصة داخل مجلد logos وغير المسار -->
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/binance.png" alt="Binance" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>BN</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Binance</div>
+            <div class="plat-meta">منصة تداول عالمية – دعم عبر شبكات USDT وغيرها</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/bybit.png" alt="Bybit" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>BB</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Bybit</div>
+            <div class="plat-meta">منصة مشتقات وعقود – دعم إيداع/سحب عبر الشبكات</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/okx.png" alt="OKX" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>OK</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">OKX</div>
+            <div class="plat-meta">منصة تداول كريبتو متقدمة</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/kucoin.png" alt="KuCoin" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>KU</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">KuCoin</div>
+            <div class="plat-meta">منصة شهيرة لتعدد العملات البديلة</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/gateio.png" alt="Gate.io" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>GT</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Gate.io</div>
+            <div class="plat-meta">منصة تداول عملات رقمية</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/mexc.png" alt="MEXC" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>MX</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">MEXC</div>
+            <div class="plat-meta">منصة تداول سريعة النمو</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/bitget.png" alt="Bitget" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>BG</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Bitget</div>
+            <div class="plat-meta">منصة عقود ومنتجات مشتقة</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/bingx.png" alt="BingX" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>BX</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">BingX</div>
+            <div class="plat-meta">نسخ صفقات وكوبي تريد</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/kraken.png" alt="Kraken" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>KR</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Kraken</div>
+            <div class="plat-meta">من أقدم منصات الكريبتو</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/crypto-com.png" alt="Crypto.com" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>CR</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Crypto.com</div>
+            <div class="plat-meta">منصة وتطبيق وبطاقات كريبتو</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/bitfinex.png" alt="Bitfinex" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>BF</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Bitfinex</div>
+            <div class="plat-meta">منصة تداول احترافية</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/htx.png" alt="HTX" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>HT</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">HTX (Huobi سابقاً)</div>
+            <div class="plat-meta">منصة تداول آسيوية معروفة</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/bitstamp.png" alt="Bitstamp" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>BS</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Bitstamp</div>
+            <div class="plat-meta">منصة أوروبية قديمة</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/coinex.png" alt="CoinEx" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>CE</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">CoinEx</div>
+            <div class="plat-meta">منصة تدعم عدة شبكات وعملات</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/whitebit.png" alt="WhiteBIT" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>WB</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">WhiteBIT</div>
+            <div class="plat-meta">منصة أوروبية – دعم USDT</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/lbank.png" alt="LBank" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>LB</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">LBank</div>
+            <div class="plat-meta">منصة تداول عملات رقمية</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/phemex.png" alt="Phemex" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>PX</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Phemex</div>
+            <div class="plat-meta">منصة عقود ومشتقات</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/deribit.png" alt="Deribit" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>DB</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Deribit</div>
+            <div class="plat-meta">منصة عقود خيارات و Futures</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/poloniex.png" alt="Poloniex" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>PL</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Poloniex</div>
+            <div class="plat-meta">منصات تداول قديمة في السوق</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="platform-section-title" style="margin-top:10px;">منصات أخرى وخدمات كريبتو</div>
+      <div class="platform-list">
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/xt.png" alt="XT.com" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>XT</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">XT.com</div>
+            <div class="plat-meta">منصة تداول متوسطة الحجم</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/bitmart.png" alt="Bitmart" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>BM</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Bitmart</div>
+            <div class="plat-meta">منصة عالمية لعملات متعدّدة</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/coinw.png" alt="CoinW" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>CW</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">CoinW</div>
+            <div class="plat-meta">منصة تداول لمنتجات مختلفة</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/probit.png" alt="ProBit" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>PB</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">ProBit</div>
+            <div class="plat-meta">منصة عملات بديلة Altcoins</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/deepcoin.png" alt="Deepcoin" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>DP</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Deepcoin</div>
+            <div class="plat-meta">منصة عقود ومنتجات مالية</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/wazirx.png" alt="WazirX" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>WZ</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">WazirX</div>
+            <div class="plat-meta">منصة شهيرة في الهند</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/coincheck.png" alt="Coincheck" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>CC</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Coincheck</div>
+            <div class="plat-meta">منصة يابانية للكريبتو</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/gemini.png" alt="Gemini" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>GM</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Gemini</div>
+            <div class="plat-meta">منصة أمريكية منظمة</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/bitso.png" alt="Bitso" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>BS</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Bitso</div>
+            <div class="plat-meta">منصة معروفة في أمريكا اللاتينية</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/indodax.png" alt="Indodax" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>ID</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Indodax</div>
+            <div class="plat-meta">منصة في إندونيسيا</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/primeXBT.png" alt="PrimeXBT" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>PX</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">PrimeXBT</div>
+            <div class="plat-meta">منصة لتداول المشتقات والهامش</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/margex.png" alt="Margex" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>MG</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Margex</div>
+            <div class="plat-meta">منصة عقود برافعة مالية</div>
+          </div>
+        </div>
+
+        <!-- محافظ وخدمات دفع رقمية -->
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/payeer.png" alt="Payeer" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>PR</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Payeer</div>
+            <div class="plat-meta">محفظة دفع إلكترونية متعددة العملات</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/perfectmoney.png" alt="Perfect Money" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>PM</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Perfect Money</div>
+            <div class="plat-meta">خدمة دفع إلكترونية معروفة</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/skrill.png" alt="Skrill" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>SK</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Skrill</div>
+            <div class="plat-meta">محفظة أموال رقمية دولية</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/neteller.png" alt="Neteller" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>NT</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Neteller</div>
+            <div class="plat-meta">خدمة دفع إلكترونية للتجار والمتداولين</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/paypal.png" alt="PayPal" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>PP</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">PayPal</div>
+            <div class="plat-meta">أشهر محفظة دفع عالمية (إرسال واستقبال)</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/payoneer.png" alt="Payoneer" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>PO</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Payoneer</div>
+            <div class="plat-meta">استقبال أموال الفريلانس والعمل الحر</div>
+          </div>
+        </div>
+
+        <!-- محافظ وتطبيقات كريبتو -->
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/metamask.png" alt="MetaMask" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>MM</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">MetaMask</div>
+            <div class="plat-meta">محفظة لا مركزية لشبكات EVM</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/trustwallet.png" alt="Trust Wallet" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>TW</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Trust Wallet</div>
+            <div class="plat-meta">محفظة هاتف شهيرة من باينانس</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/phantom.png" alt="Phantom" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>PH</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">Phantom</div>
+            <div class="plat-meta">محفظة شبكة Solana</div>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <img src="logos/okx-wallet.png" alt="OKX Wallet" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>OW</div>';">
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">OKX Wallet</div>
+            <div class="plat-meta">محفظة متعددة الشبكات</div>
+          </div>
+        </div>
+
+        <!-- لخّص عدد المنصات -->
+        <div class="platform-card">
+          <div class="logo-wrap">
+            <div class="logo-fallback">+</div>
+          </div>
+          <div class="plat-text">
+            <div class="plat-name">وغيرها…</div>
+            <div class="plat-meta">منصات ومحافظ أخرى يتم التعامل معها حسب الطلب والتوفر</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="note">
+      ملاحظة: الشعارات أعلاه يتم عرضها <span>للدلالة فقط</span>، والتعامل يتم عبر فاســــــت كوينز كوسيط شحن وسحب وتحويل بين
+      <span>المنصات – المحافظ – طرق الدفع المحلية</span>.
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>
